@@ -1,3 +1,5 @@
+import { photos } from '@/config/images'
+import { Photo } from './Photo'
 import styles from './Faq.module.css'
 
 const faqs = [
@@ -25,12 +27,28 @@ export function Faq() {
       <div className="container">
         <div className="split">
           <div className="split-start">
-            <h2 id="faqs-title">FAQs</h2>
-            <p className={`lede ${styles.lede}`}>Short answers about the film, the prices and what a quote needs.</p>
+            <div data-reveal>
+              <h2 id="faqs-title">FAQs</h2>
+              <p className={`lede ${styles.lede}`}>Short answers about the film, the prices and what a quote needs.</p>
+            </div>
+            {photos.application.src ? (
+              <figure className={styles.figure} data-reveal>
+                <div className={styles.frame}>
+                  <Photo
+                    photo={photos.application}
+                    sizes="(min-width: 64rem) 36vw, 100vw"
+                    className={styles.photo}
+                  />
+                </div>
+                {photos.application.stockCredit ? (
+                  <figcaption className={styles.caption}>Illustrative photo: clear film being fitted over a hood.</figcaption>
+                ) : null}
+              </figure>
+            ) : null}
           </div>
           <div className={`split-end ${styles.list}`}>
             {faqs.map((item) => (
-              <details key={item.q} className={styles.item}>
+              <details key={item.q} className={styles.item} data-reveal>
                 <summary className={styles.summary}>
                   <span>{item.q}</span>
                   <span className={styles.icon} aria-hidden="true" />
