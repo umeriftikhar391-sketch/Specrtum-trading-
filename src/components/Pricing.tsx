@@ -26,9 +26,9 @@ function Price({ value }: { value: number }) {
 
 export function Pricing() {
   return (
-    <section id="film-pricing" className="section section-paper" aria-labelledby="pricing-title">
+    <section id="film-pricing" className="section section-paper section-fit" aria-labelledby="pricing-title">
       <div className="container">
-        <div className={`split ${styles.head}`}>
+        <div className={`split ${styles.head}`} data-reveal>
           <h2 id="pricing-title" className="split-start">
             Film and pricing
           </h2>
@@ -37,7 +37,8 @@ export function Pricing() {
           </p>
         </div>
 
-        {/* Desktop: comparison table */}
+        {/* Desktop: comparison table on a raised panel */}
+        <div className={styles.panel} data-reveal>
         <table className={styles.table}>
           <caption className="visually-hidden">3M™ Gloss Collection film rolls, sizes and prices per roll</caption>
           <thead>
@@ -79,11 +80,12 @@ export function Pricing() {
             ))}
           </tbody>
         </table>
+        </div>
 
         {/* Mobile: stacked product rows */}
         <ol className={styles.list} aria-label="3M™ Gloss Collection film rolls">
           {films.map((film) => (
-            <li key={film.id} className={styles.item}>
+            <li key={film.id} className={styles.item} data-reveal>
               <span className={styles.num}>{film.number}</span>
               <h3 className={styles.itemTitle}>
                 <span className={styles.range}>{film.range}</span>
@@ -103,7 +105,7 @@ export function Pricing() {
           ))}
         </ol>
 
-        <div className={styles.foot}>
+        <div className={styles.foot} data-reveal>
           <p className={styles.terms}>{pricingTerms}</p>
           <QuoteLink intent={{ type: 'installation' }} className="link">
             Want it fitted? Get a PPF Quote
