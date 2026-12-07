@@ -1,3 +1,15 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.mark {
+  flex: none;
+  width: 2.25rem;
+  height: auto;
+}
+
 .wordmark {
   display: inline-flex;
   flex-direction: column;
