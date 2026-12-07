@@ -1,0 +1,81 @@
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.zone {
+  fill: var(--navy-raised);
+  transition: fill var(--dur-switch) ease;
+}
+
+.svg[data-active='high-impact'] .impact,
+.svg[data-active='full-vehicle'] .impact,
+.svg[data-active='full-vehicle'] .full {
+  fill: var(--zone);
+}
+
+.wheel rect {
+  fill: var(--navy-deep);
+  stroke: var(--line-dark-strong);
+  stroke-width: 1;
+}
+
+.seam path {
+  fill: none;
+  stroke: var(--line-dark-strong);
+  stroke-width: 1;
+}
+
+.glass path {
+  fill: var(--zone-glass);
+  stroke: var(--line-dark-strong);
+  stroke-width: 1;
+}
+
+.mirror path {
+  stroke: var(--ice);
+  stroke-width: 1.25;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 1.5;
+}
+
+.labels {
+  opacity: 0;
+  transition: opacity var(--dur-switch) ease;
+}
+
+.labels text {
+  fill: var(--ice);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .labels text {
+    font-size: 26px;
+  }
+}
+
+.leader {
+  fill: none;
+  stroke: var(--line-dark-strong);
+  stroke-width: 1;
+}
+
+.svg[data-active='high-impact'] .labelsImpact,
+.svg[data-active='full-vehicle'] .labelsFull {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone,
+  .labels {
+    transition: none;
+  }
+}

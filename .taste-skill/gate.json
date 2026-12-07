@@ -1,0 +1,981 @@
+{
+ "start": "2026-11-23T13:34:09.525Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-23T13:36:16.985Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 31,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-23T13:47:45.011Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 25,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-23T13:50:49.968Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 18,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3100/",
+  "root": null,
+  "kind": "service",
+  "category": "3M paint protection film installation and film rolls",
+  "primary": "Get a PPF Quote",
+  "rounds": 3,
+  "start": "2026-11-23T13:34:09.525Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "28957883138bb28d:38a0e640",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "28957883138bb28d",
+ "page": "http://localhost:3100/",
+ "found": {
+  "fails": [
+   {
+    "check": "nav",
+    "where": "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar > a.hBw1pG_brand \"SPECTRUM TRADING\"",
+    "msg": "nav link wraps to a second line",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar > a.hBw1pG_brand \"SPECTRUM TRADING\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#quote \"GET A QUOTE FOR YOUR VEHICLE. Choose ins\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on label.HgXrAa_segment:nth-of-type(1)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#quote \"GET A QUOTE FOR YOUR VEHICLE. Choose ins\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#film-pricing \"FILM AND PRICING\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it (3 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#film-pricing \"FILM AND PRICING\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#faqs \"FAQS\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it (3 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#faqs \"FAQS\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#quote \"GET A QUOTE FOR YOUR VEHICLE.\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it (3 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#quote \"GET A QUOTE FOR YOUR VEHICLE.\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.split-start.undefined:nth-of-type(1) > ul.loKCrG_intents > li:nth-of-type(1) > a.loKCrG_intent \"High-impact areas The panels that meet t\"",
+    "msg": "Tab stop 10, a \"High-impact areas The panels that meet the road fi\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.split-start.undefined:nth-of-type(1) > ul.loKCrG_intents > li:nth-of-type(1) > a.loKCrG_intent \"High-impact areas The panels that meet t\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer#site-footer \"SpectrumTrading3M™ paint protection film\"",
+    "msg": "the section is 230px tall (0.3 screens), 670px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#site-footer \"SpectrumTrading3M™ paint protection film\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#faqs \"FAQsShort answers about the film, the pr\"",
+    "msg": "the section is 520px tall (0.6 screens), 380px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#faqs \"FAQsShort answers about the film, the pr\"",
+     "#faqs section.section.section-paper \"FAQsShort answers about the film\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#quote \"Get a Quote for Your Vehicle.Choose inst\"",
+    "msg": "the section is 920px tall (1 screens), 20px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#quote \"Get a Quote for Your Vehicle.Choose inst\"",
+     "#quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#quote-title \"Get a Quote for Your Vehicle.\"",
+    "msg": "the screen at scroll 2700px (stride 3) shows 380px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#quote-title \"Get a Quote for Your Vehicle.\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "footer#site-footer \"SpectrumTrading3M™ paint protection film\"",
+    "msg": "the screen at scroll 3469px (the top of section 6) shows 229px of section 6 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "footer#site-footer \"SpectrumTrading3M™ paint protection film\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "h2#quote-title \"Get a Quote for Your Vehicle.\"",
+    "msg": "headings of two sections show whole on one screen at 4 of 70 scroll positions (5.7%; at scroll 2600, 2650, 2700, 2750px), here with \"FAQs\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "h2#quote-title \"Get a Quote for Your Vehicle.\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.hBw1pG_header.on-dark \"Skip to contentSpectrumTradingCoverageFi\"",
+    "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.hBw1pG_header.on-dark \"Skip to contentSpectrumTradingCoverageFi\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer#site-footer \"SpectrumTrading3M™ paint protection film\"",
+    "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer#site-footer \"SpectrumTrading3M™ paint protection film\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#top \"Protect Your Paint.Keep the Gloss.Explor\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 5 more like it: \"Coverage for your vehicl\", \"Film and pricingThe 3M™ \", \"FAQsShort answers about \") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#top \"Protect Your Paint.Keep the Gloss.Explor\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.split.HgXrAa_split > div.split-start.HgXrAa_side > figure.HgXrAa_draft > p.HgXrAa_bubble \"Hello Spectrum Trading, I would like a q\"",
+    "msg": "1 text block starts on a left line at x 98, 18px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.split.HgXrAa_split > div.split-start.HgXrAa_side > figure.HgXrAa_draft > p.HgXrAa_bubble \"Hello Spectrum Trading, I would like a q\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h1#hero-title > span.ZARIfG_line:nth-of-type(2) > span.ZARIfG_lineText \"Keep the Gloss.\"",
+    "msg": "a box over half the container wide runs 80-919px, not on the container's lines at 80-1360px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h1#hero-title > span.ZARIfG_line:nth-of-type(2) > span.ZARIfG_lineText \"Keep the Gloss.\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h1#hero-title > span.ZARIfG_line:nth-of-type(1) > span.ZARIfG_lineText \"Protect Your Paint.\"",
+    "msg": "a box over half the container wide runs 80-1152px, not on the container's lines at 80-1360px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h1#hero-title > span.ZARIfG_line:nth-of-type(1) > span.ZARIfG_lineText \"Protect Your Paint.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#top \"PROTECT YOUR PAINT. KEEP THE GLOSS.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#top \"PROTECT YOUR PAINT. KEEP THE GLOSS.\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#faqs section.section.section-paper \"FAQsShort answers about the film\"",
+    "msg": "framed, 110px of #quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#faqs section.section.section-paper \"FAQsShort answers about the film\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#film-pricing section.section.section-paper \"Film and pricingThe 3M™ Gloss Co\"",
+    "msg": "framed, 33px of #faqs section.section.section-paper \"FAQsShort answers about the film\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#film-pricing section.section.section-paper \"Film and pricingThe 3M™ Gloss Co\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\"",
+    "msg": "framed, 61px of #faqs section.section.section-paper \"FAQsShort answers about the film\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-headings",
+    "where": "h2#coverage-title \"COVERAGE FOR YOUR VEHICLE\"",
+    "msg": "\"COVERAGE FOR YOUR VEHICLE\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Get a PPF Quote\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faqs / section#quote",
+    "msg": "273px between these sections, +34% against the median 204px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#quote / footer#site-footer",
+    "msg": "143px between these sections, -30% against the median 204px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#top / section#coverage",
+    "msg": "uneven space at the edge of a band: 153px outside its edge, 51px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.hBw1pG_header.on-dark",
+    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "section#faqs \"FAQS\"",
+    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"FAQS\" is 520px of the 835px under the nav, and \"GET A QUOTE FOR YOUR VEHICLE.\" shows below it",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#top \"PROTECT YOUR PAINT. KEEP THE GLOSS.\"",
+    "msg": "36% of the section is empty: 272px above its first content, in its 740px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar:nth-of-type(1) > div.hBw1pG_actions > a.btn.btn-primary \"get a ppf quote\"",
+    "msg": "\"get a ppf quote\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#faqs \"FAQsShort answers about the film, the pr\"",
+    "msg": "the content fills 47.5% of the section's height (247 of 520px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar > a.hBw1pG_brand \"SPECTRUM TRADING\"",
+    "msg": "a 97x43px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar > div.hBw1pG_actions > a.btn.btn-primary \"Get a PPF Quote\"",
+    "msg": "a 140x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#coverage \"COVERAGE FOR YOUR VEHICLE\"",
+    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-numbered",
+    "msg": "6 step numbers",
+    "fix": "number only steps that happen in order (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 94,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "text-only",
+   "where": "section#film-pricing \"FILM AND PRICING\"",
+   "msg": "the section is only text: no picture, icon, mock or effect in it (3 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#film-pricing \"FILM AND PRICING\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#faqs \"FAQS\"",
+   "msg": "the section is only text: no picture, icon, mock or effect in it (3 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#faqs \"FAQS\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#quote \"GET A QUOTE FOR YOUR VEHICLE.\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it (3 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#quote \"GET A QUOTE FOR YOUR VEHICLE.\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.split-start.undefined:nth-of-type(1) > ul.loKCrG_intents > li:nth-of-type(1) > a.loKCrG_intent \"High-impact areas The panels that meet t\"",
+   "msg": "Tab stop 10, a \"High-impact areas The panels that meet the road fi\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.split-start.undefined:nth-of-type(1) > ul.loKCrG_intents > li:nth-of-type(1) > a.loKCrG_intent \"High-impact areas The panels that meet t\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#faqs \"FAQsShort answers about the film, the pr\"",
+   "msg": "the section is 520px tall (0.6 screens), 380px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#faqs \"FAQsShort answers about the film, the pr\"",
+    "#faqs section.section.section-paper \"FAQsShort answers about the film\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#quote \"Get a Quote for Your Vehicle.Choose inst\"",
+   "msg": "the section is 920px tall (1 screens), 20px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#quote \"Get a Quote for Your Vehicle.Choose inst\"",
+    "#quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#quote-title \"Get a Quote for Your Vehicle.\"",
+   "msg": "the screen at scroll 2700px (stride 3) shows 380px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#quote-title \"Get a Quote for Your Vehicle.\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "footer#site-footer \"SpectrumTrading3M™ paint protection film\"",
+   "msg": "the screen at scroll 3469px (the top of section 6) shows 229px of section 6 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "footer#site-footer \"SpectrumTrading3M™ paint protection film\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "h2#quote-title \"Get a Quote for Your Vehicle.\"",
+   "msg": "headings of two sections show whole on one screen at 4 of 70 scroll positions (5.7%; at scroll 2600, 2650, 2700, 2750px), here with \"FAQs\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#quote-title \"Get a Quote for Your Vehicle.\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.hBw1pG_header.on-dark \"Skip to contentSpectrumTradingCoverageFi\"",
+   "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.hBw1pG_header.on-dark \"Skip to contentSpectrumTradingCoverageFi\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer#site-footer \"SpectrumTrading3M™ paint protection film\"",
+   "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer#site-footer \"SpectrumTrading3M™ paint protection film\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#top \"Protect Your Paint.Keep the Gloss.Explor\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 5 more like it: \"Coverage for your vehicl\", \"Film and pricingThe 3M™ \", \"FAQsShort answers about \") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#top \"Protect Your Paint.Keep the Gloss.Explor\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h1#hero-title > span.ZARIfG_line:nth-of-type(2) > span.ZARIfG_lineText \"Keep the Gloss.\"",
+   "msg": "a box over half the container wide runs 80-919px, not on the container's lines at 80-1360px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h1#hero-title > span.ZARIfG_line:nth-of-type(2) > span.ZARIfG_lineText \"Keep the Gloss.\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h1#hero-title > span.ZARIfG_line:nth-of-type(1) > span.ZARIfG_lineText \"Protect Your Paint.\"",
+   "msg": "a box over half the container wide runs 80-1152px, not on the container's lines at 80-1360px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h1#hero-title > span.ZARIfG_line:nth-of-type(1) > span.ZARIfG_lineText \"Protect Your Paint.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#top \"PROTECT YOUR PAINT. KEEP THE GLOSS.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#top \"PROTECT YOUR PAINT. KEEP THE GLOSS.\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#faqs section.section.section-paper \"FAQsShort answers about the film\"",
+   "msg": "framed, 110px of #quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#faqs section.section.section-paper \"FAQsShort answers about the film\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#film-pricing section.section.section-paper \"Film and pricingThe 3M™ Gloss Co\"",
+   "msg": "framed, 33px of #faqs section.section.section-paper \"FAQsShort answers about the film\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#film-pricing section.section.section-paper \"Film and pricingThe 3M™ Gloss Co\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\"",
+   "msg": "framed, 61px of #faqs section.section.section-paper \"FAQsShort answers about the film\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#quote section.section.section-dark \"Get a Quote for Your Vehicle.Cho\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "nav",
+   "where": "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar > a.hBw1pG_brand \"SPECTRUM TRADING\"",
+   "msg": "nav link wraps to a second line",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "header.hBw1pG_header.on-dark > div.container.hBw1pG_bar > a.hBw1pG_brand \"SPECTRUM TRADING\""
+   ],
+   "reason": "The brand is a two-line lockup (SPECTRUM over TRADING) copied from the client's catalogue logo, not a nav link that wraps."
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#quote \"GET A QUOTE FOR YOUR VEHICLE. Choose ins\"",
+   "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on label.HgXrAa_segment:nth-of-type(1)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#quote \"GET A QUOTE FOR YOUR VEHICLE. Choose ins\""
+   ],
+   "reason": "Nothing in the quote section is revealed on scroll; the flagged colour transition is the enquiry-type segment's 160 ms hover state reacting to the checker's pointer."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "The client brief fixes the section list (hero, coverage, film and pricing, FAQs, quote); the hero's line unmask and single gloss pass is the page's one designed moment."
+  },
+  {
+   "check": "section-height",
+   "where": "footer#site-footer \"SpectrumTrading3M™ paint protection film\"",
+   "msg": "the section is 230px tall (0.3 screens), 670px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#site-footer \"SpectrumTrading3M™ paint protection film\""
+   ],
+   "reason": "The client brief asks for a compact footer; a full-screen closing section would push the legal row a screen below the quote form."
+  },
+  {
+   "check": "container-edges",
+   "where": "div.split.HgXrAa_split > div.split-start.HgXrAa_side > figure.HgXrAa_draft > p.HgXrAa_bubble \"Hello Spectrum Trading, I would like a q\"",
+   "msg": "1 text block starts on a left line at x 98, 18px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.split.HgXrAa_split > div.split-start.HgXrAa_side > figure.HgXrAa_draft > p.HgXrAa_bubble \"Hello Spectrum Trading, I would like a q\""
+   ],
+   "reason": "The text sits inside the live WhatsApp-style message bubble, a UI fragment with its own inner padding; the bubble itself starts on the container line."
+  }
+ ],
+ "warnCount": 14,
+ "at": "2026-11-23T13:50:49.970Z",
+ "openTold": true
+}

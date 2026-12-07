@@ -1,0 +1,27 @@
+[
+  {
+    "check": "nav",
+    "target": "a.hBw1pG_brand \"SPECTRUM TRADING",
+    "reason": "The brand is a two-line lockup (SPECTRUM over TRADING) copied from the client's catalogue logo, not a nav link that wraps."
+  },
+  {
+    "check": "moment-none",
+    "target": "(the page)",
+    "reason": "The client brief fixes the section list (hero, coverage, film and pricing, FAQs, quote); the hero's line unmask and single gloss pass is the page's one designed moment."
+  },
+  {
+    "check": "section-height",
+    "target": "footer#site-footer",
+    "reason": "The client brief asks for a compact footer; a full-screen closing section would push the legal row a screen below the quote form."
+  },
+  {
+    "check": "container-edges",
+    "target": "figure.HgXrAa_draft > p.HgXrAa_bubb",
+    "reason": "The text sits inside the live WhatsApp-style message bubble, a UI fragment with its own inner padding; the bubble itself starts on the container line."
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "section#quote",
+    "reason": "Nothing in the quote section is revealed on scroll; the flagged colour transition is the enquiry-type segment's 160 ms hover state reacting to the checker's pointer."
+  }
+]
