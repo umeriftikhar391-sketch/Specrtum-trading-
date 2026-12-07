@@ -21,7 +21,7 @@ const intents: ReadonlyArray<{ id: Coverage; title: string; body: string }> = [
 ]
 
 /** The two coverage enquiries; pointing at or focusing one shows its panels on the diagram. */
-export function CoverageExplorer({ intro, media }: { intro: ReactNode; media?: ReactNode }) {
+export function CoverageExplorer({ intro }: { intro: ReactNode }) {
   const [active, setActive] = useState<Coverage>('high-impact')
 
   return (
@@ -30,7 +30,7 @@ export function CoverageExplorer({ intro, media }: { intro: ReactNode; media?: R
         {intro}
         <ul className={styles.intents} aria-label="Coverage enquiries">
           {intents.map((intent) => (
-            <li key={intent.id}>
+            <li key={intent.id} data-reveal>
               <QuoteLink
                 intent={{ type: 'installation', coverage: intent.id }}
                 className={styles.intent}
@@ -53,12 +53,10 @@ export function CoverageExplorer({ intro, media }: { intro: ReactNode; media?: R
         </ul>
       </div>
 
-      <div className={`split-end ${styles.visual}`}>
-        {media ?? (
-          <div className={styles.diagram}>
-            <CarDiagram active={active} />
-          </div>
-        )}
+      <div className={`split-end ${styles.visual}`} data-reveal>
+        <div className={styles.diagram}>
+          <CarDiagram active={active} />
+        </div>
       </div>
     </div>
   )

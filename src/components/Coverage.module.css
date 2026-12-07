@@ -34,11 +34,14 @@
   transition:
     border-color var(--dur-micro) ease,
     background-color var(--dur-micro) ease,
-    transform var(--dur-micro) var(--ease-out);
+    box-shadow var(--dur-switch) var(--ease-power3),
+    transform var(--dur-switch) var(--ease-power3);
 }
 
 .intent:hover .hit {
   transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: var(--shadow-m);
 }
 
 .hit[data-active='true'] {
@@ -82,23 +85,13 @@
   place-items: center;
   aspect-ratio: 16 / 11;
   padding: clamp(1.25rem, 0.5rem + 3vw, 3rem);
-  background: var(--navy);
-  border-radius: var(--radius-m);
-}
-
-.photoFrame {
-  aspect-ratio: 16 / 11;
-  overflow: hidden;
-  border-radius: var(--radius-m);
-}
-
-.photo {
-  height: 100%;
+  background: radial-gradient(120% 90% at 70% 40%, var(--navy-raised), var(--navy) 60%, var(--navy-deep));
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
 }
 
 @media (max-width: 63.99rem) {
-  .diagram,
-  .photoFrame {
+  .diagram {
     aspect-ratio: 4 / 3;
   }
 }

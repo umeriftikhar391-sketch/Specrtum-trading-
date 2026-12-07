@@ -335,15 +335,3 @@ h3 {
     grid-column: 6 / -1;
   }
 }
-
-/* One-time reveal for supplied photographs. Hidden only after a script marks it pending. */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal='pending'] {
-    opacity: 0;
-  }
-
-  [data-reveal='shown'] {
-    opacity: 1;
-    transition: opacity 600ms var(--ease-out);
-  }
-}
