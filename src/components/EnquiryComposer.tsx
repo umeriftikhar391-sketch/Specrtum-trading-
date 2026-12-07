@@ -153,7 +153,7 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
 
   return (
     <div className={`split ${styles.split}`}>
-      <div className={`split-start ${styles.side}`}>
+      <div className={`split-start ${styles.side}`} data-reveal>
         {intro}
         <figure className={styles.draft} aria-labelledby={id('draft-label')}>
           <figcaption id={id('draft-label')} className={styles.draftHead}>
@@ -164,7 +164,13 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
           </p>
         </figure>
       </div>
-    <form className={`split-end ${styles.form}`} onSubmit={onSubmit} noValidate aria-describedby={id('intro')}>
+    <form
+      className={`split-end ${styles.form}`}
+      onSubmit={onSubmit}
+      noValidate
+      aria-describedby={id('intro')}
+      data-reveal
+    >
       <p id={id('intro')} className="visually-hidden">
         All fields are required unless marked optional.
       </p>

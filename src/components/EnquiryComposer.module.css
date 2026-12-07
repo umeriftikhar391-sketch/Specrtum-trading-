@@ -47,7 +47,8 @@
   padding: clamp(1.25rem, 0.75rem + 2vw, 2rem);
   background: var(--white);
   color: var(--ink);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-l);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(203, 234, 251, 0.08);
 }
 
 .form :where(a, button, input, select, textarea, [tabindex]):focus-visible {

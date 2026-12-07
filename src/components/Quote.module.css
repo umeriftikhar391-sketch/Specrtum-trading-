@@ -1,3 +1,11 @@
+/* A soft brand-blue glow behind the form, static: no animation */
+.section {
+  background:
+    radial-gradient(60% 50% at 85% 30%, rgba(0, 101, 214, 0.22), transparent 70%),
+    radial-gradient(40% 40% at 10% 90%, rgba(143, 208, 245, 0.08), transparent 70%),
+    var(--navy);
+}
+
 .title:focus,
 .title:focus-visible {
   outline: 2px solid var(--focus-on-dark);
