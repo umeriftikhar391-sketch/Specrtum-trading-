@@ -119,8 +119,9 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--scrim) 0%, var(--scrim) 28%, var(--scrim-clear) 70%),
-    linear-gradient(0deg, var(--scrim) 0%, var(--scrim-clear) 40%);
+  /* Left and bottom stay dark enough for the headline and lead wherever the photo is bright */
+  background: linear-gradient(90deg, var(--scrim) 0%, rgba(7, 28, 44, 0.7) 35%, var(--scrim-clear) 75%),
+    linear-gradient(0deg, var(--scrim) 0%, rgba(7, 28, 44, 0.65) 45%, var(--scrim-clear) 80%);
 }
 
 /* Photo mode: the price sits on a frosted card so it reads over any part of the photo */
@@ -164,4 +165,11 @@
   inset: -8% 0;
   height: auto;
   will-change: transform;
+}
+
+/* Phones: the headline spans the full width, so the whole photo sits under an even scrim */
+@media (max-width: 40rem) {
+  .scrim {
+    background: linear-gradient(0deg, var(--scrim) 0%, rgba(7, 28, 44, 0.72) 55%, rgba(7, 28, 44, 0.5) 100%);
+  }
 }
