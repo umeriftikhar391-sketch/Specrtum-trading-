@@ -123,96 +123,45 @@
     linear-gradient(0deg, var(--scrim) 0%, var(--scrim-clear) 40%);
 }
 
-/* Signature motion, all of it done by 880 ms: each headline line unmasks left to right while
-   one gloss highlight passes over the letters, once; the lead rises a little after */
-@media (prefers-reduced-motion: no-preference) {
-  .line {
-    animation: line-in 520ms var(--ease-out) both;
-    animation-delay: calc(var(--i) * 100ms);
-  }
-
-  .lineText {
-    -webkit-text-fill-color: transparent;
-    background: linear-gradient(100deg, var(--ink-on-dark) 0 40%, var(--gloss) 50%, var(--ink-on-dark) 60% 100%)
-      no-repeat;
-    background-size: 250% 100%;
-    background-position: 0 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: gloss 620ms ease-in-out both;
-    animation-delay: calc(240ms + var(--i) * 20ms);
-  }
-
-  .lead {
-    animation: rise 480ms var(--ease-out) both;
-    animation-delay: 280ms;
-  }
-
-  .mask {
-    animation: mask-in 820ms var(--ease-out) both;
-  }
-
-  .photo {
-    animation: settle 880ms var(--ease-out) both;
-  }
+/* Photo mode: the price sits on a frosted card so it reads over any part of the photo */
+.hero[data-mode='photo'] .fact {
+  padding: 1rem 1.25rem;
+  background: var(--glass);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-m);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transition:
+    border-color var(--dur-micro) ease,
+    transform var(--dur-switch) var(--ease-power3);
 }
 
-/* Phones: the unmask only */
-@media (prefers-reduced-motion: no-preference) and (max-width: 40rem) {
-  .lineText {
-    animation: none;
-    -webkit-text-fill-color: currentColor;
-    background: none;
-  }
-
-  .photo {
-    animation: none;
-  }
+.hero[data-mode='photo'] .fact:hover {
+  border-color: var(--line-dark-strong);
+  transform: translateY(-2px);
 }
 
-@keyframes line-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+/* Entrance (played by Motion.tsx with GSAP): each headline line rises out of its own mask,
+   then the lead, buttons and price card follow. Transform and opacity only.
+   These start states apply only while the html element has .motion (set before paint when
+   reduced motion is off) and are dropped by .motion-ready, so content never stays hidden. */
+.line {
+  overflow: hidden;
+  padding-top: 0.08em;
+  margin-top: -0.08em;
 }
 
-@keyframes gloss {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
+:global(.motion:not(.motion-ready)) .lineText {
+  transform: translateY(110%);
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+:global(.motion:not(.motion-ready)) [data-hero-item] {
+  opacity: 0;
 }
 
-@keyframes mask-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: scale(1);
-  }
+/* The photo layer is taller than the hero so the scroll parallax never shows an edge */
+.mask {
+  inset: -8% 0;
+  height: auto;
+  will-change: transform;
 }

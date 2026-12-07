@@ -45,7 +45,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Before first paint: opt in to the hero entrance unless reduced motion is on. If the
+            motion script never runs, .motion-ready lands after 2.5 s and shows everything. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){d.classList.add('motion-ready')},2500)}})(document.documentElement)",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   )

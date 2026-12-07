@@ -22,8 +22,8 @@ export function Hero() {
       aria-labelledby="hero-title"
     >
       {hasPhoto ? (
-        <div className={styles.media} aria-hidden="false">
-          <div className={styles.mask}>
+        <div className={styles.media}>
+          <div className={styles.mask} data-hero-media>
             <Photo photo={photos.hero} sizes="100vw" priority className={styles.photo} />
           </div>
           <div className={styles.scrim} aria-hidden="true" />
@@ -32,19 +32,21 @@ export function Hero() {
 
       <div className={`container ${styles.inner}`}>
         <h1 id="hero-title" className={styles.title}>
-          {lines.map((line, i) => (
-            <span key={line} className={styles.line} style={{ '--i': i } as React.CSSProperties}>
-              <span className={styles.lineText}>{line}</span>
+          {lines.map((line) => (
+            <span key={line} className={styles.line}>
+              <span className={styles.lineText} data-hero-line>
+                {line}
+              </span>
             </span>
           ))}
         </h1>
 
         <div className={styles.foot}>
           <div className={styles.copy}>
-            <p className={styles.lead}>
+            <p className={styles.lead} data-hero-item>
               Explore 3M™ gloss paint protection film and request an installation quote for your vehicle.
             </p>
-            <div className={styles.ctas}>
+            <div className={styles.ctas} data-hero-item>
               <a href="#quote" className="btn btn-primary">
                 Get a PPF Quote
                 <Arrow />
@@ -55,7 +57,7 @@ export function Hero() {
             </div>
           </div>
 
-          <a href="#film-pricing" className={styles.fact}>
+          <a href="#film-pricing" className={styles.fact} data-hero-item>
             <span className={styles.factLabel}>3M™ Gloss Collection rolls from</span>
             <span className={styles.factValue}>
               {formatPkr(fromPrice)} <span className={styles.factPer}>per roll</span>

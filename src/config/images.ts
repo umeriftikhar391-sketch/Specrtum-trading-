@@ -14,23 +14,27 @@ export interface PhotoSlot {
   brief: string
   /** Where the photo should keep its subject when cropped. */
   position?: string
+  /** Licensed stand-in, not Spectrum Trading work. Replace with a client photo before launch. */
+  stockCredit?: string
 }
 
 export const photos = {
   hero: {
-    src: null,
-    alt: 'A gloss car photographed from the front three-quarter angle, its hood reflecting the studio lights',
+    src: '/images/hero-ppf-gloss-black-car.webp',
+    alt: 'Close-up of a black car’s LED headlight and glossy hood, the paint reflecting the studio lights',
     width: 2400,
     height: 1500,
     brief: 'Hero vehicle, front three-quarter, clean hood reflection',
-    position: '60% 55%',
+    position: '62% 50%',
+    stockCredit: 'Unsplash, photo-1676288176903 (Unsplash License)',
   },
   application: {
-    src: null,
-    alt: 'An installer smoothing paint protection film onto a car panel with a squeegee',
+    src: '/images/ppf-film-application.webp',
+    alt: 'Clear paint protection film being wet-applied over the hood and front bumper of a green car in a workshop',
     width: 1600,
     height: 2000,
     brief: 'Close-up of film being applied to a panel',
-    position: '50% 50%',
+    position: '50% 55%',
+    stockCredit: 'Unsplash, photo-1617898528081 (Unsplash License)',
   },
 } satisfies Record<string, PhotoSlot>
