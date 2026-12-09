@@ -77,12 +77,39 @@
   margin-top: 2rem;
 }
 
-:global(.motion:not(.motion-ready)) .lineText {
-  transform: translateY(110%);
+/* Entrance runs in CSS from first paint, so the largest text never waits on JavaScript */
+@keyframes heroRise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
 }
 
-:global(.motion:not(.motion-ready)) [data-hero-item] {
-  opacity: 0;
+@keyframes heroFollow {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:global(.motion) .lineText {
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+:global(.motion) .line:nth-child(2) .lineText {
+  animation-delay: 0.22s;
+}
+
+:global(.motion) .line:nth-child(3) .lineText {
+  animation-delay: 0.34s;
+}
+
+:global(.motion) [data-hero-item] {
+  animation: heroFollow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
 }
 
 @media (max-width: 40rem) {
@@ -93,4 +120,17 @@
   .actions :global(.btn) {
     flex: 1 1 100%;
   }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:global(.motion) .photo {
+  animation: heroZoom 1.4s cubic-bezier(0.33, 1, 0.68, 1) both;
 }

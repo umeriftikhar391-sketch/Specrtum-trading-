@@ -14,6 +14,8 @@ const archivo = Archivo({
   axes: ['wdth'],
   variable: '--font-archivo',
   display: 'swap',
+  // Display face loads after first paint; the fallback is metric-adjusted, so the swap does not shift layout
+  preload: false,
 })
 
 const inter = Inter({
