@@ -1,62 +1,83 @@
 'use client'
 
-import { type ReactNode, useState } from 'react'
-import type { Coverage } from '@/lib/enquiry'
+import { useState } from 'react'
+import { type PackageId, packages, type ZoneId, zones } from '@/data/coverage'
 import { Arrow } from './Arrow'
 import { CarDiagram } from './CarDiagram'
 import { QuoteLink } from './QuoteLink'
-import styles from './Coverage.module.css'
+import styles from './CoverageExplorer.module.css'
 
-const intents: ReadonlyArray<{ id: Coverage; title: string; body: string }> = [
-  {
-    id: 'high-impact',
-    title: 'High-impact areas',
-    body: 'The panels that meet the road first. People commonly ask about the hood, front bumper and mirrors.',
-  },
-  {
-    id: 'full-vehicle',
-    title: 'Full vehicle',
-    body: 'Film across every painted panel of the car, quoted for your make, model and year.',
-  },
-]
-
-/** The two coverage enquiries; pointing at or focusing one shows its panels on the diagram. */
-export function CoverageExplorer({ intro }: { intro: ReactNode }) {
-  const [active, setActive] = useState<Coverage>('high-impact')
+/**
+ * Pick a package to see its panels on the car; point at, focus or tap a zone to see what it
+ * protects against. Everything works by keyboard: packages are a radio group, zones are buttons.
+ */
+export function CoverageExplorer({ initial = 'full-front' }: { initial?: PackageId }) {
+  const [pkgId, setPkgId] = useState<PackageId>(initial)
+  const [focus, setFocus] = useState<ZoneId | null>(null)
+  const pkg = packages.find((p) => p.id === pkgId)!
+  const shownZone = zones.find((z) => z.id === focus)
+  const label = `Top view of a car. ${pkg.name} covers: ${pkg.zones
+    .map((id) => zones.find((z) => z.id === id)?.name)
+    .join(', ')}.`
 
   return (
-    <div className={`split ${styles.split}`}>
-      <div className={`split-start ${styles.text}`}>
-        {intro}
-        <ul className={styles.intents} aria-label="Coverage enquiries">
-          {intents.map((intent) => (
-            <li key={intent.id} data-reveal>
-              <QuoteLink
-                intent={{ type: 'installation', coverage: intent.id }}
-                className={styles.intent}
-                onPointerEnter={() => setActive(intent.id)}
-                onFocus={() => setActive(intent.id)}
+    <div className={styles.explorer}>
+      <div className={styles.controls}>
+        <fieldset className={styles.packages}>
+          <legend className={styles.legend}>Coverage package</legend>
+          {packages.map((p) => (
+            <label key={p.id} className={styles.pkg} data-checked={p.id === pkgId} id={p.id}>
+              <input
+                type="radio"
+                name="coverage-package"
+                value={p.id}
+                checked={p.id === pkgId}
+                onChange={() => setPkgId(p.id)}
+              />
+              <span className={styles.pkgName}>{p.name}</span>
+              <span className={styles.pkgSummary}>{p.summary}</span>
+            </label>
+          ))}
+        </fieldset>
+        <QuoteLink intent={{ type: 'installation', coverage: pkgId }} className="btn btn-primary">
+          Quote {pkg.name.toLowerCase()}
+          <Arrow />
+        </QuoteLink>
+      </div>
+
+      <div className={styles.visual}>
+        <div className={styles.diagram}>
+          <CarDiagram active={pkg.zones} focus={focus} label={label} />
+        </div>
+        <p className={styles.readout} aria-live="polite">
+          {shownZone ? (
+            <>
+              <strong>{shownZone.name}.</strong> {shownZone.protects}
+            </>
+          ) : (
+            'Point at or select a zone below to see what it protects against.'
+          )}
+        </p>
+        <ul className={styles.zones} aria-label="Vulnerable areas">
+          {zones.map((z) => (
+            <li key={z.id}>
+              <button
+                type="button"
+                className={styles.zone}
+                data-on={pkg.zones.includes(z.id)}
+                aria-pressed={focus === z.id}
+                onPointerEnter={() => setFocus(z.id)}
+                onPointerLeave={() => setFocus(null)}
+                onFocus={() => setFocus(z.id)}
+                onBlur={() => setFocus(null)}
+                onClick={() => setFocus((f) => (f === z.id ? null : z.id))}
               >
-                <span className={styles.hit} data-active={active === intent.id}>
-                  <span className={styles.intentText}>
-                    <span className={styles.intentTitle}>{intent.title}</span>
-                    <span className={styles.intentBody}>{intent.body}</span>
-                    <span className={styles.intentAction}>
-                      Quote {intent.title.toLowerCase()}
-                      <Arrow />
-                    </span>
-                  </span>
-                </span>
-              </QuoteLink>
+                {z.name}
+                <span className="visually-hidden">{pkg.zones.includes(z.id) ? ' (in this package)' : ''}</span>
+              </button>
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className={`split-end ${styles.visual}`} data-reveal>
-        <div className={styles.diagram}>
-          <CarDiagram active={active} />
-        </div>
       </div>
     </div>
   )

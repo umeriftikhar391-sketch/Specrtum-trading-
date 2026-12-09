@@ -1,5 +1,5 @@
 .footer {
-  background: var(--navy-deep);
+  background: var(--base-deep);
   color: var(--ink-on-dark);
   border-top: 1px solid var(--line-dark);
   padding-bottom: env(safe-area-inset-bottom);
@@ -7,43 +7,84 @@
 
 .inner {
   display: grid;
-  gap: 2rem;
-  padding-block: 3rem 2rem;
+  gap: 2.5rem;
+  padding-block: clamp(3.5rem, 2rem + 4vw, 5.5rem) 2rem;
+}
+
+.brandLink {
+  display: inline-flex;
+  text-decoration: none;
 }
 
 .line {
-  margin-top: 0.75rem;
+  max-width: 28rem;
+  margin-top: 1rem;
   font-size: var(--step--1);
   color: var(--muted-on-dark);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+.contact {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
 }
 
-.links a {
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 2rem;
+}
+
+.colHead {
+  margin-bottom: 0.5rem;
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+
+.links a,
+.legalLinks a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   font-size: 0.9375rem;
   text-decoration: none;
-  color: var(--muted-on-dark);
+  color: var(--ink-on-dark);
   transition: color var(--dur-micro) ease;
 }
 
-.links a:hover {
-  color: var(--white);
+.links a:hover,
+.legalLinks a:hover,
+.contact a:hover {
+  color: var(--blue-text);
 }
 
 .legal {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  display: grid;
+  gap: 0.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line-dark);
+  font-size: var(--step--1);
+  color: var(--muted-on-dark);
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.legalLinks a {
   font-size: var(--step--1);
   color: var(--muted-on-dark);
 }
@@ -59,8 +100,8 @@
     grid-column: 1 / span 5;
   }
 
-  .inner > nav {
-    grid-column: 6 / -1;
+  .cols {
+    grid-column: 7 / -1;
   }
 
   .legal {

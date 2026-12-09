@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow_Semi_Condensed, Inter } from 'next/font/google'
+import { Archivo, Inter } from 'next/font/google'
+import { BottomBar } from '@/components/BottomBar'
+import { Footer } from '@/components/Footer'
+import { Header } from '@/components/Header'
+import { JsonLd } from '@/components/JsonLd'
+import { Motion } from '@/components/Motion'
 import { business } from '@/config/business'
+import { organizationSchema } from '@/lib/schema'
 import './globals.css'
 
-const barlow = Barlow_Semi_Condensed({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-barlow',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
@@ -16,14 +22,15 @@ const inter = Inter({
   display: 'swap',
 })
 
-const title = 'Spectrum Trading | 3M™ Paint Protection Film Quotes and Gloss Rolls'
+const title = '3M™ Paint Protection Film & Gloss Rolls | Spectrum Trading'
 const description =
-  'Request a paint protection film installation quote for your vehicle, or enquire about 3M™ Gloss Collection rolls: Series 50, Series 100 and Pro Series 200.'
+  'Get a quote for 3M™ and Scotchgard™ paint protection film installed on your vehicle, or enquire about 3M™ film rolls. Warranty backed by 3M*.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
-  title,
+  title: { default: title, template: '%s | Spectrum Trading' },
   description,
+  applicationName: business.name,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -37,7 +44,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#071c2c',
+  themeColor: '#0a0b0d',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -45,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint: opt in to the hero entrance unless reduced motion is on. If the
             motion script never runs, .motion-ready lands after 2.5 s and shows everything. */}
@@ -56,7 +63,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <BottomBar />
+        <Motion />
+        <JsonLd data={organizationSchema()} />
+      </body>
     </html>
   )
 }

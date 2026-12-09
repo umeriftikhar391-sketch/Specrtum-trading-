@@ -109,7 +109,7 @@ fieldset.choices {
 }
 
 .segment[data-checked='true'] {
-  background: var(--navy);
+  background: var(--base);
   color: var(--white);
 }
 
@@ -403,4 +403,13 @@ fieldset.choices {
   .choice::before {
     transition: none;
   }
+}
+
+/* Honeypot: off-screen, not display:none (some bots skip hidden fields) */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

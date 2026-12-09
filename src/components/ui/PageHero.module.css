@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(26rem, 62svh, 40rem);
+  padding-top: calc(var(--header-h) + 3rem);
+  padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  background: radial-gradient(80% 120% at 85% 0%, rgba(0, 101, 214, 0.18), transparent 60%), var(--base);
+  color: var(--ink-on-dark);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero[data-photo='false'] {
+  min-height: clamp(22rem, 48svh, 32rem);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.mask {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--scrim) 0%, rgba(10, 11, 13, 0.7) 40%, var(--scrim-clear) 80%),
+    linear-gradient(0deg, var(--scrim) 0%, rgba(10, 11, 13, 0.4) 40%, var(--scrim-clear) 75%);
+}
+
+.inner {
+  position: relative;
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--step-4);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.08em;
+  margin-top: -0.08em;
+}
+
+.lineText {
+  display: inline-block;
+}
+
+.lede {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  font-size: var(--step-1);
+  color: var(--muted-on-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+:global(.motion:not(.motion-ready)) .lineText {
+  transform: translateY(110%);
+}
+
+:global(.motion:not(.motion-ready)) [data-hero-item] {
+  opacity: 0;
+}
+
+@media (max-width: 40rem) {
+  .scrim {
+    background: linear-gradient(0deg, var(--scrim) 0%, rgba(10, 11, 13, 0.75) 55%, rgba(10, 11, 13, 0.5) 100%);
+  }
+
+  .actions :global(.btn) {
+    flex: 1 1 100%;
+  }
+}

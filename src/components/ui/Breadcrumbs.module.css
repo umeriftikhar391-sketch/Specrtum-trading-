@@ -1,0 +1,31 @@
+.nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: var(--step--1);
+  color: var(--muted-on-dark);
+}
+
+.nav li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  opacity: 0.5;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--white);
+}
+
+.nav li[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-on-dark);
+}

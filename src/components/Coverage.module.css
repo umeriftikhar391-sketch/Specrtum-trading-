@@ -85,7 +85,7 @@
   place-items: center;
   aspect-ratio: 16 / 11;
   padding: clamp(1.25rem, 0.5rem + 3vw, 3rem);
-  background: radial-gradient(120% 90% at 70% 40%, var(--navy-raised), var(--navy) 60%, var(--navy-deep));
+  background: radial-gradient(120% 90% at 70% 40%, var(--surface), var(--base) 60%, var(--base-deep));
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-m);
 }

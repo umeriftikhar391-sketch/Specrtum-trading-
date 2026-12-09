@@ -15,14 +15,14 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          background: '#071c2c',
-          color: '#f2f8fc',
+          background: '#0a0b0d',
+          color: '#f4f6f8',
           fontFamily: 'sans-serif',
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
           <span style={{ fontSize: 40, fontWeight: 800, letterSpacing: 1 }}>SPECTRUM</span>
-          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: 14, color: '#cbeafb', marginTop: 6 }}>
+          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: 14, color: '#5ea8ff', marginTop: 6 }}>
             TRADING
           </span>
         </div>
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
           <span style={{ fontSize: 88, fontWeight: 800, lineHeight: 0.95, textTransform: 'uppercase' }}>
             Keep the gloss.
           </span>
-          <span style={{ marginTop: 32, fontSize: 30, color: '#a9bfd1' }}>
+          <span style={{ marginTop: 32, fontSize: 30, color: '#a3acb8' }}>
             3M™ Gloss Collection paint protection film and installation quotes
           </span>
         </div>

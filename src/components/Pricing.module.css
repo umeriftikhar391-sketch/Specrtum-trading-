@@ -164,7 +164,7 @@
 .priceBar {
   padding: 0.875rem 1rem;
   border-radius: var(--radius-s);
-  background: var(--navy);
+  background: var(--base);
 }
 
 .priceBar .amount {

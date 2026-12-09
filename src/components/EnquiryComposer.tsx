@@ -12,8 +12,12 @@ import {
   composeMessage,
   coverageOptions,
   emptyEnquiry,
+  filmPreferenceOptions,
+  isSpam,
   validateEnquiry,
 } from '@/lib/enquiry'
+import { getPackage } from '@/data/coverage'
+import { getProduct } from '@/data/products'
 import { Arrow } from './Arrow'
 import styles from './EnquiryComposer.module.css'
 
@@ -22,7 +26,37 @@ const typeOptions: ReadonlyArray<{ id: EnquiryType; label: string }> = [
   { id: 'roll', label: 'Film Roll' },
 ]
 
-const fieldOrder: FieldName[] = ['name', 'city', 'make', 'model', 'year', 'coverage', 'film', 'quantity', 'notes']
+const fieldOrder: FieldName[] = [
+  'name',
+  'phone',
+  'email',
+  'city',
+  'make',
+  'model',
+  'year',
+  'coverage',
+  'filmPreference',
+  'preferredDate',
+  'film',
+  'quantity',
+  'notes',
+]
+
+/** Preselection carried in the URL by quote links on other pages (see quoteHref). */
+function intentFromUrl(): Partial<EnquiryFields> | null {
+  const q = new URLSearchParams(window.location.search)
+  const type = q.get('type')
+  if (type === 'roll') {
+    const roll = films.find((f) => f.id === q.get('roll'))
+    return { type: 'roll', ...(roll ? { film: roll.id } : {}) }
+  }
+  if (type === 'installation') {
+    const pkg = getPackage(q.get('coverage') ?? '')
+    const film = getProduct(q.get('film') ?? '')
+    return { type: 'installation', ...(pkg ? { coverage: pkg.id } : {}), ...(film ? { filmPreference: film.slug } : {}) }
+  }
+  return null
+}
 
 type Status = { tone: 'info' | 'error'; text: string } | null
 
@@ -54,13 +88,27 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
     setStatus(null)
   }, [])
 
-  // Preselection from the Coverage and Pricing sections
+  // Read the URL after hydration so the server and client first render match
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const fromUrl = intentFromUrl()
+      if (fromUrl) setFields((prev) => ({ ...prev, ...fromUrl }))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  // Preselection from quote links on the same page
   useEffect(() => {
     const onIntent = (event: Event) => {
       const intent = (event as CustomEvent<QuoteIntent>).detail
       setFields((prev) =>
         intent.type === 'installation'
-          ? { ...prev, type: 'installation', coverage: intent.coverage ?? prev.coverage }
+          ? {
+              ...prev,
+              type: 'installation',
+              coverage: intent.coverage ?? prev.coverage,
+              filmPreference: intent.filmPreference ?? prev.filmPreference,
+            }
           : { ...prev, type: 'roll', film: intent.film ?? prev.film },
       )
       setSubmitted(false)
@@ -103,6 +151,12 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
     if (Object.keys(found).length > 0) {
       setStatus(null)
       requestAnimationFrame(() => summaryRef.current?.focus())
+      return
+    }
+
+    // Bots fill the hidden field: show the normal confirmation, send nothing.
+    if (isSpam(fields)) {
+      setStatus({ tone: 'info', text: 'Thank you. Your enquiry is ready.' })
       return
     }
 
@@ -232,6 +286,36 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
           {fieldError('name')}
         </div>
         <div className={styles.field}>
+          <label htmlFor={id('phone')}>
+            Phone <span className={styles.optional}>(optional)</span>
+          </label>
+          <input
+            {...aria('phone')}
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            value={fields.phone}
+            onChange={(e) => update('phone', e.target.value)}
+          />
+          {fieldError('phone')}
+        </div>
+      </div>
+
+      <div className={styles.row}>
+        <div className={styles.field}>
+          <label htmlFor={id('email')}>
+            Email <span className={styles.optional}>(optional)</span>
+          </label>
+          <input
+            {...aria('email')}
+            type="email"
+            autoComplete="email"
+            value={fields.email}
+            onChange={(e) => update('email', e.target.value)}
+          />
+          {fieldError('email')}
+        </div>
+        <div className={styles.field}>
           <label htmlFor={id('city')}>
             City <span className={styles.optional}>(optional)</span>
           </label>
@@ -243,6 +327,19 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
             onChange={(e) => update('city', e.target.value)}
           />
         </div>
+      </div>
+
+      {/* Honeypot: hidden from people and assistive tech; only bots fill it */}
+      <div className={styles.trap} aria-hidden="true">
+        <label htmlFor={id('company')}>Company</label>
+        <input
+          id={id('company')}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={fields.company}
+          onChange={(e) => setFields((prev) => ({ ...prev, company: e.target.value }))}
+        />
       </div>
 
       <div key={fields.type} className={styles.variant}>
@@ -309,6 +406,38 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
               ))}
               {fieldError('coverage')}
             </fieldset>
+
+            <div className={styles.row}>
+              <div className={styles.field}>
+                <label htmlFor={id('filmPreference')}>
+                  Film <span className={styles.optional}>(optional)</span>
+                </label>
+                <select
+                  {...aria('filmPreference')}
+                  value={fields.filmPreference}
+                  onChange={(e) => update('filmPreference', e.target.value as EnquiryFields['filmPreference'])}
+                >
+                  <option value="">No preference</option>
+                  {filmPreferenceOptions.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className={styles.field}>
+                <label htmlFor={id('preferredDate')}>
+                  Preferred date <span className={styles.optional}>(optional)</span>
+                </label>
+                <input
+                  {...aria('preferredDate')}
+                  type="date"
+                  value={fields.preferredDate}
+                  onChange={(e) => update('preferredDate', e.target.value)}
+                />
+                {fieldError('preferredDate')}
+              </div>
+            </div>
           </>
         ) : (
           <div className={styles.rowRoll}>

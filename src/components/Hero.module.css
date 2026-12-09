@@ -4,7 +4,7 @@
   min-height: 100svh;
   padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vh, 4.5rem));
   padding-bottom: clamp(2rem, 1rem + 4vh, 4rem);
-  background: var(--navy);
+  background: var(--base);
   color: var(--ink-on-dark);
   isolation: isolate;
   overflow: hidden;

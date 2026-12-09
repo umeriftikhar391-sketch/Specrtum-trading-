@@ -4,19 +4,27 @@
   overflow: visible;
 }
 
-.zone {
-  fill: var(--navy-raised);
-  transition: fill var(--dur-switch) ease;
+.body {
+  fill: var(--surface);
 }
 
-.svg[data-active='high-impact'] .impact,
-.svg[data-active='full-vehicle'] .impact,
-.svg[data-active='full-vehicle'] .full {
-  fill: var(--zone);
+.zone {
+  fill: transparent;
+  transition:
+    fill var(--dur-switch) ease,
+    opacity var(--dur-switch) ease;
+}
+
+.zone.on {
+  fill: rgba(0, 101, 214, 0.78);
+}
+
+.zone.focus {
+  fill: var(--blue-text);
 }
 
 .wheel rect {
-  fill: var(--navy-deep);
+  fill: var(--base-deep);
   stroke: var(--line-dark-strong);
   stroke-width: 1;
 }
@@ -33,49 +41,14 @@
   stroke-width: 1;
 }
 
-.mirror path {
-  stroke: var(--ice);
-  stroke-width: 1.25;
-}
-
 .outline {
   fill: none;
   stroke: var(--ice);
   stroke-width: 1.5;
 }
 
-.labels {
-  opacity: 0;
-  transition: opacity var(--dur-switch) ease;
-}
-
-.labels text {
-  fill: var(--ice);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-@media (max-width: 40rem) {
-  .labels text {
-    font-size: 26px;
-  }
-}
-
-.leader {
-  fill: none;
-  stroke: var(--line-dark-strong);
-  stroke-width: 1;
-}
-
-.svg[data-active='high-impact'] .labelsImpact,
-.svg[data-active='full-vehicle'] .labelsFull {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .zone,
-  .labels {
+  .zone {
     transition: none;
   }
 }

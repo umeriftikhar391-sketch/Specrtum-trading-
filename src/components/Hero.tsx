@@ -1,36 +1,27 @@
-import { photos } from '@/config/images'
+import Link from 'next/link'
 import { films, formatPkr } from '@/data/films'
 import { Arrow } from './Arrow'
-import { Photo } from './Photo'
+import { Pic } from './ui/Pic'
 import styles from './Hero.module.css'
 
 const fromPrice = Math.min(...films.map((f) => f.pricePkr))
+const lines = ['Protect Your Paint.', 'Keep the Gloss.']
 
-/**
- * Type-led statement hero until the client's hero photograph is supplied;
- * with photos.hero.src set it becomes a full-bleed photo layer behind the words.
- */
+/** Home hero: full-bleed photograph, split-line headline, two calls to action. */
 export function Hero() {
-  const hasPhoto = Boolean(photos.hero.src)
-  const lines = ['Protect Your Paint.', 'Keep the Gloss.']
-
   return (
-    <section
-      id="top"
-      className={`${styles.hero} on-dark`}
-      data-mode={hasPhoto ? 'photo' : 'statement'}
-      aria-labelledby="hero-title"
-    >
-      {hasPhoto ? (
-        <div className={styles.media}>
-          <div className={styles.mask} data-hero-media>
-            <Photo photo={photos.hero} sizes="100vw" priority className={styles.photo} />
-          </div>
-          <div className={styles.scrim} aria-hidden="true" />
+    <section id="top" className={`${styles.hero} on-dark`} data-mode="photo" aria-labelledby="hero-title">
+      <div className={styles.media}>
+        <div className={styles.mask} data-hero-media>
+          <Pic name="hero" sizes="100vw" priority className={styles.photo} />
         </div>
-      ) : null}
+        <div className={styles.scrim} aria-hidden="true" />
+      </div>
 
       <div className={`container ${styles.inner}`}>
+        <p className="eyebrow" data-hero-item>
+          3M™ Authorized Dealer · Paint Protection Film
+        </p>
         <h1 id="hero-title" className={styles.title}>
           {lines.map((line) => (
             <span key={line} className={styles.line}>
@@ -44,21 +35,21 @@ export function Hero() {
         <div className={styles.foot}>
           <div className={styles.copy}>
             <p className={styles.lead} data-hero-item>
-              Explore 3M™ gloss paint protection film and request an installation quote for your vehicle.
+              Explore 3M™ paint protection film and request an installation quote for your vehicle.
             </p>
             <div className={styles.ctas} data-hero-item>
-              <a href="#quote" className="btn btn-primary">
-                Get a PPF Quote
+              <Link href="/contact#quote" className="btn btn-primary" data-magnetic>
+                Get a Quote
                 <Arrow />
-              </a>
-              <a href="#film-pricing" className="btn btn-ghost">
-                View Film &amp; Pricing
-              </a>
+              </Link>
+              <Link href="/films" className="btn btn-ghost">
+                Explore Films
+              </Link>
             </div>
           </div>
 
           <a href="#film-pricing" className={styles.fact} data-hero-item>
-            <span className={styles.factLabel}>3M™ Gloss Collection rolls from</span>
+            <span className={styles.factLabel}>3M™ film rolls from</span>
             <span className={styles.factValue}>
               {formatPkr(fromPrice)} <span className={styles.factPer}>per roll</span>
             </span>
