@@ -14,7 +14,7 @@ export function Wordmark() {
         <path d="M18 3h7l13 13-13 13h-7l12-13Z" fill="#8fd0f5" />
       </svg>
       <span className={styles.wordmark}>
-        <span className={styles.top}>Spectrum</span>
+        <span className={styles.top}>Spectrum</span>{' '}
         <span className={styles.bottom}>Trading</span>
       </span>
     </span>

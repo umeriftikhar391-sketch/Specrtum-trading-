@@ -87,11 +87,10 @@ export function Header() {
     const panel = panelRef.current
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const focusables = () =>
-      Array.from(panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []).concat(
-        toggleRef.current ? [toggleRef.current] : [],
-      )
-    focusables()[0]?.focus()
+    // DOM order: the toggle sits before the panel, so it is the first stop and the last panel link the last
+    const panelItems = () => Array.from(panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [])
+    const focusables = (): HTMLElement[] => [...(toggleRef.current ? [toggleRef.current] : []), ...panelItems()]
+    panelItems()[0]?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false)

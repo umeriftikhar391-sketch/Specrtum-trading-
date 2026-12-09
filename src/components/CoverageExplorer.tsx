@@ -70,7 +70,7 @@ export function CoverageExplorer({ initial = 'full-front' }: { initial?: Package
                 onPointerLeave={() => setFocus(null)}
                 onFocus={() => setFocus(z.id)}
                 onBlur={() => setFocus(null)}
-                onClick={() => setFocus((f) => (f === z.id ? null : z.id))}
+                onClick={() => setFocus(z.id)}
               >
                 {z.name}
                 <span className="visually-hidden">{pkg.zones.includes(z.id) ? ' (in this package)' : ''}</span>

@@ -53,8 +53,9 @@ export default function WarrantyPage() {
             </div>
           </div>
           <aside className={s.panel} data-reveal aria-labelledby="covered-title">
-            <h2 id="covered-title" className="eyebrow">
-              Covered
+            <p className="eyebrow">Covered</p>
+            <h2 id="covered-title" className={s.panelTitle}>
+              What the warranty covers
             </h2>
             <p>The warranty covers the film against:</p>
             <ul className={s.ticks}>

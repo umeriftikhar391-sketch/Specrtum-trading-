@@ -338,7 +338,7 @@ h3 {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--blue-ink);
+  color: var(--blue-text);
 }
 
 .eyebrow::before {
@@ -348,10 +348,8 @@ h3 {
   background: currentColor;
 }
 
-.on-dark .eyebrow,
-.section-dark .eyebrow,
-.section-raised .eyebrow {
-  color: var(--blue-text);
+.section-paper .eyebrow {
+  color: var(--blue-ink);
 }
 
 .section-head {
@@ -397,13 +395,11 @@ h3 {
 /* Footnotes and spec notes */
 .note {
   font-size: var(--step--1);
-  color: var(--ink-muted);
+  color: var(--muted-on-dark);
 }
 
-.on-dark .note,
-.section-dark .note,
-.section-raised .note {
-  color: var(--muted-on-dark);
+.section-paper .note {
+  color: var(--ink-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

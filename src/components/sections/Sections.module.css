@@ -229,3 +229,13 @@
 .headLink {
   margin-top: 1.5rem;
 }
+
+.prose ul.ticks,
+.prose ul.crosses {
+  padding-left: 0;
+  list-style: none;
+}
+
+.panelTitle {
+  font-size: var(--step-1);
+}
