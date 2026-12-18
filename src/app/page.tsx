@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Coverage } from '@/components/Coverage'
 import { Faq } from '@/components/Faq'
 import { Hero } from '@/components/Hero'
-import { Pricing } from '@/components/Pricing'
 import { Quote } from '@/components/Quote'
-import { FilmLineup } from '@/components/sections/FilmLineup'
-import { Gallery } from '@/components/sections/Gallery'
+import { CategoryGrid } from '@/components/sections/Catalogue'
+import { ProcessSection, ThreatsSection } from '@/components/sections/Explainers'
 import { TrustStrip } from '@/components/sections/TrustStrip'
 import { CtaBanner } from '@/components/ui/CtaBanner'
-import { ProcessSection, ThreatsSection } from '@/components/sections/Explainers'
 import { StatBand } from '@/components/ui/StatBand'
 
 export const metadata: Metadata = {
@@ -21,27 +18,12 @@ export default function Home() {
     <>
       <Hero />
       <TrustStrip />
+      {/* #film-pricing kept so links to the original one-page site still land on the products */}
+      <CategoryGrid id="film-pricing" />
       <ThreatsSection />
-      <FilmLineup />
-      <Pricing />
       <Coverage />
       <ProcessSection />
       <StatBand />
-      <section className="section" aria-labelledby="gallery-title">
-        <div className="container">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">Gallery</p>
-            <h2 id="gallery-title">Gloss, detail and finish</h2>
-            <p className="lede">
-              A look at the finish paint protection film is made to preserve.{' '}
-              <Link href="/gallery" className="link">
-                See the full gallery
-              </Link>
-            </p>
-          </div>
-          <Gallery limit={6} withFilters={false} />
-        </div>
-      </section>
       <Faq />
       <CtaBanner />
       <Quote />

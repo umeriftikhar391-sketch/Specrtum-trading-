@@ -18,7 +18,7 @@ import { CoverageExplorer } from '@/components/CoverageExplorer'
 import { EnquiryComposer } from '@/components/EnquiryComposer'
 import { Header } from '@/components/Header'
 import { ComparisonTable } from '@/components/ui/ComparisonTable'
-import { comparison, getProduct } from '@/data/products'
+import { getProduct, ppfComparison as comparison } from '@/data/products'
 import { packages } from '@/data/coverage'
 
 describe('Header', () => {
@@ -43,7 +43,7 @@ describe('Header', () => {
     expect(document.documentElement.style.overflow || document.body.style.overflow).toBe('')
   })
 
-  it('opens the Films mega menu and lists every film page', async () => {
+  it('opens the Films mega menu with every category and product', async () => {
     const user = userEvent.setup()
     render(<Header />)
     const primary = screen.getByRole('navigation', { name: 'Primary' })
@@ -52,7 +52,7 @@ describe('Header', () => {
     expect(films).toHaveAttribute('aria-expanded', 'true')
     const menu = document.getElementById('films-menu')!
     expect(menu).toBeVisible()
-    for (const slug of ['series-50', 'series-100', 'series-150', 'pro-series-200', 'protection-wrap']) {
+    for (const slug of ['window-film', 'paint-protection-film', 'car-wrap-film', 'protection-wrap-film', 'series-50', 'crystalline', 'protection-wrap']) {
       expect(menu.querySelector(`a[href="/films/${slug}"]`)).not.toBeNull()
     }
     await user.keyboard('{Escape}')
@@ -98,7 +98,7 @@ describe('EnquiryComposer', () => {
     await user.type(screen.getByLabelText(/^Model/), 'Corolla')
     await user.type(screen.getByLabelText(/^Year/), '2023')
     await user.click(screen.getByLabelText(/Full front/))
-    await user.selectOptions(screen.getByRole('combobox', { name: /^Film/ }), 'pro-series-200')
+    await user.selectOptions(screen.getByRole('combobox', { name: /^Product/ }), 'pro-series-200')
     await user.click(screen.getByRole('button', { name: /Copy Enquiry/ }))
     expect(writeText).toHaveBeenCalledOnce()
     const message = writeText.mock.calls[0][0] as string
@@ -125,7 +125,7 @@ describe('EnquiryComposer', () => {
 
 describe('ComparisonTable', () => {
   it('renders one column per compared film and one row per data row', () => {
-    render(<ComparisonTable />)
+    render(<ComparisonTable table={comparison} />)
     const table = screen.getByRole('table')
     const headers = within(table).getAllByRole('columnheader')
     expect(headers).toHaveLength(comparison.columns.length + 1)

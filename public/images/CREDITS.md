@@ -23,3 +23,9 @@ Sourced by direct download from the Unsplash CDN (no image MCP was installed). F
 | `stock/sports-car-dim-garage.webp` | Stefano Romanello | https://unsplash.com/photos/pYjGj5XnNlI |
 | `stock/yellow-sports-car-hood-vents.webp` | Wilhelm | https://unsplash.com/photos/9gB_r9a-VE0 |
 | `stock/red-sports-car.webp` | Yuvraj Singh | https://unsplash.com/photos/tmAynVA_ihE |
+| `stock/window-view-mountains.webp` | Maria Ivanova | https://unsplash.com/photos/a-view-of-mountains-from-inside-a-car-ocJ2YBsjAf4 |
+| `stock/rain-side-window.webp` | Preda Darius | https://unsplash.com/photos/raindrops-on-a-car-window-with-side-mirror-6NggimvpmVI |
+| `stock/black-coupe-side.webp` | Roman | https://unsplash.com/photos/a-black-porsche-911-parked-outside-a-building-24JKKmHGWHE |
+| `stock/door-window-interior.webp` | Lucas Souza | https://unsplash.com/photos/a-view-of-a-tree-through-a-car-window-pBluUv7WR6A |
+| `stock/matte-green-wrap.webp` | Silas Lundquist | https://unsplash.com/photos/matte-dark-green-car-parked-on-asphalt-street-BMgAUuuL5gA |
+| `stock/matte-grey-suv.webp` | Rana Singh | https://unsplash.com/photos/matte-grey-luxury-suv-in-garage-GUcLSh-X1qI |

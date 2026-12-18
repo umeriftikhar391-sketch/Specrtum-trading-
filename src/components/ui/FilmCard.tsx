@@ -11,7 +11,7 @@ export function FilmCard({ product, index, recommended }: { product: Product; in
       <Link href={`/films/${product.slug}`} className={styles.link}>
         <div className={`zoom ${styles.media}`}>
           <Pic name={product.image} sizes="(min-width: 75rem) 25vw, (min-width: 40rem) 50vw, 100vw" alt="" />
-          <span className={styles.badge}>{product.warrantyYears}-year warranty*</span>
+          {product.warranty ? <span className={styles.badge}>{product.warranty}*</span> : null}
         </div>
         <div className={styles.body}>
           <p className={styles.meta}>

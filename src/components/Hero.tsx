@@ -1,10 +1,8 @@
 import Link from 'next/link'
-import { films, formatPkr } from '@/data/films'
 import { Arrow } from './Arrow'
 import { Pic } from './ui/Pic'
 import styles from './Hero.module.css'
 
-const fromPrice = Math.min(...films.map((f) => f.pricePkr))
 const lines = ['Protect Your Paint.', 'Keep the Gloss.']
 
 /** Home hero: full-bleed photograph, split-line headline, two calls to action. */
@@ -20,7 +18,7 @@ export function Hero() {
 
       <div className={`container ${styles.inner}`}>
         <p className="eyebrow" data-hero-item>
-          3M™ Authorized Dealer · Paint Protection Film
+          3M™ Authorized Dealer · Personal Auto Products
         </p>
         <h1 id="hero-title" className={styles.title}>
           {lines.map((line) => (
@@ -35,7 +33,7 @@ export function Hero() {
         <div className={styles.foot}>
           <div className={styles.copy}>
             <p className={styles.lead} data-hero-item>
-              Explore 3M™ paint protection film and request an installation quote for your vehicle.
+              Explore 3M™ paint protection film, window film and wrap film, and request an installation quote for your vehicle.
             </p>
             <div className={styles.ctas} data-hero-item>
               <Link href="/contact#quote" className="btn btn-primary" data-magnetic>
@@ -48,12 +46,12 @@ export function Hero() {
             </div>
           </div>
 
-          <a href="#film-pricing" className={styles.fact} data-hero-item>
-            <span className={styles.factLabel}>3M™ film rolls from</span>
+          <Link href="/films" className={styles.fact} data-hero-item>
+            <span className={styles.factLabel}>Window film · PPF · Wrap film · Colored PPF</span>
             <span className={styles.factValue}>
-              {formatPkr(fromPrice)} <span className={styles.factPer}>per roll</span>
+              4 product ranges <span className={styles.factPer}>quoted for your car</span>
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

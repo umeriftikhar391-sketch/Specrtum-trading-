@@ -59,28 +59,37 @@ describe('composeMessage', () => {
     const msg = composeMessage(install({ filmPreference: 'pro-series-200' }))
     expect(msg).toBe(
       [
-        'Hello Spectrum Trading, I would like a quote for PPF installation.',
+        'Hello Spectrum Trading, I would like a quote for paint protection film installation.',
         '',
         'Name: Ali Raza',
         'Vehicle: 2023 Toyota Corolla',
+        'Film: Scotchgard™ Paint Protection Film Pro Series 200',
         'Coverage: Full front',
-        'Film: Pro Series 200',
       ].join('\n'),
     )
   })
 
-  it('quotes the catalogue price and terms for a roll', () => {
+  it('does not ask for PPF coverage on a window film enquiry', () => {
+    const wf = install({ coverage: '', filmPreference: 'ceramic-ir' })
+    expect(validateEnquiry(wf, now).coverage).toBeUndefined()
+    expect(validateEnquiry(install({ coverage: '' }), now).coverage).toBeDefined()
+    const msg = composeMessage({ ...wf, coverage: 'full-front' })
+    expect(msg).toContain('quote for automotive window film installation')
+    expect(msg).not.toContain('Coverage')
+  })
+
+  it('asks for a price on a roll enquiry and never states one', () => {
     const msg = composeMessage({ ...emptyEnquiry, type: 'roll', name: 'Ali', film: 'series-100', quantity: '2' })
-    expect(msg).toContain('Listed price: PKR 360,000 per roll')
     expect(msg).toContain('Quantity: 2 rolls')
-    expect(msg).toContain('Prices exclude GST')
+    expect(msg).toContain('Please send me a price.')
+    expect(msg).not.toMatch(/PKR|GST/)
   })
 })
 
 describe('quoteHref', () => {
   it('carries the intent to the contact page', () => {
-    expect(quoteHref({ type: 'installation', coverage: 'full-body', filmPreference: 'series-150' })).toBe(
-      '/contact?type=installation&coverage=full-body&film=series-150#quote',
+    expect(quoteHref({ type: 'installation', coverage: 'full-body', filmPreference: 'crystalline' })).toBe(
+      '/contact?type=installation&coverage=full-body&film=crystalline#quote',
     )
     expect(quoteHref({ type: 'roll', film: 'pro-series-200' })).toBe('/contact?type=roll&roll=pro-series-200#quote')
   })

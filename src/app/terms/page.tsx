@@ -7,17 +7,17 @@ import { trademarkLine } from '@/config/business'
 export const metadata: Metadata = pageMeta({
   title: 'Terms of Use',
   description:
-    'Terms for using the Spectrum Trading website, prices shown, warranty and trademarks.',
+    'Terms for using the Spectrum Trading website: quotes, warranty, specifications and trademarks.',
   path: '/terms',
 })
 
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of Use" path="/terms">
-      <h2>Prices</h2>
+      <h2>Quotes</h2>
       <p>
-        Prices shown are for film rolls only and are per roll. They exclude GST, and delivery charges apply.
-        Installation is quoted separately for each vehicle. Prices may change; your quote confirms the price.
+        This website does not publish prices. Every installation and film roll is quoted individually, and your quote
+        confirms the price, any taxes and delivery charges.
       </p>
       <h2>Warranty</h2>
       <p>

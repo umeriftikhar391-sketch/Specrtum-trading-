@@ -9,7 +9,7 @@ import {
   trademarkLine,
   whatsappLink,
 } from '@/config/business'
-import { products } from '@/data/products'
+import { categories, dealerScope } from '@/data/products'
 import { warrantyFootnote } from '@/data/warranty'
 import { Wordmark } from './Wordmark'
 import styles from './Footer.module.css'
@@ -17,7 +17,6 @@ import styles from './Footer.module.css'
 const company = [
   { href: '/coverage', label: 'Coverage packages' },
   { href: '/warranty', label: 'Warranty' },
-  { href: '/gallery', label: 'Gallery' },
   { href: '/about', label: 'About' },
 ]
 
@@ -39,7 +38,7 @@ export function Footer() {
             <Wordmark />
           </Link>
           <p className={styles.line}>
-            3M™ and Scotchgard™ paint protection film, installed and supplied. {dealerLine}
+            {dealerScope}
           </p>
           {hasContact ? (
             <ul className={styles.contact}>
@@ -66,11 +65,11 @@ export function Footer() {
 
         <nav aria-label="Footer" className={styles.cols}>
           <div>
-            <p className={styles.colHead}>Films</p>
+            <p className={styles.colHead}>Products</p>
             <ul className={styles.links}>
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/films/${p.slug}`}>{p.shortName}</Link>
+              {categories.map((c) => (
+                <li key={c.id}>
+                  <Link href={`/films/${c.id}`}>{c.name}</Link>
                 </li>
               ))}
             </ul>

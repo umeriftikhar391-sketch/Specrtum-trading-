@@ -24,6 +24,7 @@ test.describe('every route', () => {
 })
 
 test('internal links all resolve', async ({ page, request, browserName }) => {
+  test.setTimeout(120_000)
   test.skip(browserName !== 'chromium', 'crawl once')
   const seen = new Set<string>()
   for (const route of routes) {
@@ -68,7 +69,7 @@ test('quote link on a film page preselects the film in the form', async ({ page 
   await page.goto('/films/pro-series-200')
   await page.getByRole('link', { name: /Get a Quote for Pro Series 200/ }).click()
   await expect(page).toHaveURL(/\/contact\?type=installation&film=pro-series-200#quote/)
-  await expect(page.getByRole('combobox', { name: /^Film/ })).toHaveValue('pro-series-200')
+  await expect(page.getByRole('combobox', { name: /^Product/ })).toHaveValue('pro-series-200')
 })
 
 test('reduced motion: content is visible without animation', async ({ browser }) => {
@@ -112,16 +113,37 @@ test.describe('mobile navigation', () => {
   })
 })
 
-test('gallery filters and opens the lightbox', async ({ page }) => {
+test('removed pages redirect to their replacements', async ({ page }) => {
   await page.goto('/gallery')
-  const all = await page.locator('ul li button[class*="thumb"]').count()
-  await page.getByRole('button', { name: 'Matte', exact: true }).click()
-  const matte = await page.locator('ul li button[class*="thumb"]').count()
-  expect(matte).toBeLessThan(all)
-  await page.getByRole('button', { name: 'All', exact: true }).click()
-  await page.locator('ul li button[class*="thumb"]').first().click()
-  const dialog = page.getByRole('dialog', { name: 'Photo viewer' })
-  await expect(dialog).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
+  await expect(page).toHaveURL(/\/films$/)
+  await page.goto('/films/series-150')
+  await expect(page).toHaveURL(/\/films\/paint-protection-film$/)
+})
+
+test('no prices are shown anywhere', async ({ page, browserName }) => {
+  test.setTimeout(120_000)
+  test.skip(browserName !== 'chromium', 'content check once')
+  for (const route of routes) {
+    await page.goto(route)
+    await expect(page.locator('body')).not.toContainText(/PKR|per roll|Series 150/)
+  }
+})
+
+test('data sheet links open real PDFs', async ({ page, request, browserName }) => {
+  test.skip(browserName !== 'chromium', 'check once')
+  await page.goto('/films')
+  const hrefs = await page.$$eval('a[href^="/docs/"]', (as) => as.map((a) => a.getAttribute('href')!))
+  expect(hrefs.length).toBeGreaterThanOrEqual(8)
+  for (const h of new Set(hrefs)) {
+    const r = await request.head(h)
+    expect(r.status(), h).toBe(200)
+    expect(r.headers()['content-type']).toContain('pdf')
+  }
+})
+
+test('window film quote skips PPF coverage', async ({ page }) => {
+  await page.goto('/films/ceramic-ir')
+  await page.getByRole('link', { name: /Get a Quote for Ceramic IR/ }).click()
+  await expect(page.getByRole('combobox', { name: /^Product/ })).toHaveValue('ceramic-ir')
+  await expect(page.getByRole('group', { name: /Coverage preference/ })).toHaveCount(0)
 })

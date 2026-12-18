@@ -5,7 +5,7 @@
  * Credits: public/images/CREDITS.md
  */
 
-export type MediaTag = 'studio' | 'detail' | 'installation' | 'matte'
+export type MediaTag = 'studio' | 'detail' | 'installation' | 'matte' | 'window' | 'wrap'
 
 export interface Media {
   src: string
@@ -152,6 +152,54 @@ export const media = {
     alt: 'Rain beading on the glossy red flank of a sports car',
     credit: { photographer: 'Yuvraj Singh', url: 'https://unsplash.com/photos/tmAynVA_ihE' },
     tags: ['detail'],
+  },
+  windowView: {
+    src: '/images/stock/window-view-mountains.webp',
+    width: 2000,
+    height: 1333,
+    alt: 'A mountain valley seen through the dark-framed rear side window of a car',
+    credit: { photographer: 'Maria Ivanova', url: 'https://unsplash.com/photos/a-view-of-mountains-from-inside-a-car-ocJ2YBsjAf4' },
+    tags: ['window'],
+  },
+  rainWindow: {
+    src: '/images/stock/rain-side-window.webp',
+    width: 2000,
+    height: 1333,
+    alt: 'Raindrops on a car’s side window, the wing mirror blurred behind the glass',
+    credit: { photographer: 'Preda Darius', url: 'https://unsplash.com/photos/raindrops-on-a-car-window-with-side-mirror-6NggimvpmVI' },
+    tags: ['window'],
+  },
+  blackCoupeSide: {
+    src: '/images/stock/black-coupe-side.webp',
+    width: 2000,
+    height: 1333,
+    alt: 'A black sports coupe with dark side windows parked beside a building',
+    credit: { photographer: 'Roman', url: 'https://unsplash.com/photos/a-black-porsche-911-parked-outside-a-building-24JKKmHGWHE' },
+    tags: ['window'],
+  },
+  doorWindow: {
+    src: '/images/stock/door-window-interior.webp',
+    width: 2000,
+    height: 1333,
+    alt: 'Inside a car door, green leaves visible through the side window',
+    credit: { photographer: 'Lucas Souza', url: 'https://unsplash.com/photos/a-view-of-a-tree-through-a-car-window-pBluUv7WR6A' },
+    tags: ['window'],
+  },
+  matteGreenWrap: {
+    src: '/images/stock/matte-green-wrap.webp',
+    width: 2000,
+    height: 1333,
+    alt: 'Flank of a car in a matte dark green finish, parked on the street',
+    credit: { photographer: 'Silas Lundquist', url: 'https://unsplash.com/photos/matte-dark-green-car-parked-on-asphalt-street-BMgAUuuL5gA' },
+    tags: ['wrap'],
+  },
+  matteGreySuv: {
+    src: '/images/stock/matte-grey-suv.webp',
+    width: 2000,
+    height: 1333,
+    alt: 'A matte grey SUV in a dimly lit garage',
+    credit: { photographer: 'Rana Singh', url: 'https://unsplash.com/photos/matte-grey-luxury-suv-in-garage-GUcLSh-X1qI' },
+    tags: ['wrap'],
   },
 } satisfies Record<string, Media>
 

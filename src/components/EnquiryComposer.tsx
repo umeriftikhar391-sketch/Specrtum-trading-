@@ -12,7 +12,8 @@ import {
   composeMessage,
   coverageOptions,
   emptyEnquiry,
-  filmPreferenceOptions,
+  filmPreferenceGroups,
+  needsCoverage,
   isSpam,
   validateEnquiry,
 } from '@/lib/enquiry'
@@ -34,8 +35,8 @@ const fieldOrder: FieldName[] = [
   'make',
   'model',
   'year',
-  'coverage',
   'filmPreference',
+  'coverage',
   'preferredDate',
   'film',
   'quantity',
@@ -383,12 +384,50 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
               </div>
             </div>
 
+            <div className={styles.row}>
+              <div className={styles.field}>
+                <label htmlFor={id('filmPreference')}>
+                  Product <span className={styles.optional}>(optional)</span>
+                </label>
+                <select
+                  {...aria('filmPreference')}
+                  value={fields.filmPreference}
+                  onChange={(e) => update('filmPreference', e.target.value as EnquiryFields['filmPreference'])}
+                >
+                  <option value="">No preference</option>
+                  {filmPreferenceGroups.map((g) => (
+                    <optgroup key={g.label} label={g.label}>
+                      {g.options.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                  <option value="unsure">Not sure yet, advise me</option>
+                </select>
+              </div>
+              <div className={styles.field}>
+                <label htmlFor={id('preferredDate')}>
+                  Preferred date <span className={styles.optional}>(optional)</span>
+                </label>
+                <input
+                  {...aria('preferredDate')}
+                  type="date"
+                  value={fields.preferredDate}
+                  onChange={(e) => update('preferredDate', e.target.value)}
+                />
+                {fieldError('preferredDate')}
+              </div>
+            </div>
+
+            {needsCoverage(fields.filmPreference) ? (
             <fieldset
               className={styles.choices}
               aria-invalid={showErrors && errors.coverage ? true : undefined}
               aria-describedby={showErrors && errors.coverage ? id('coverage-error') : undefined}
             >
-              <legend className={styles.legend}>Coverage preference</legend>
+              <legend className={styles.legend}>Coverage preference (film over paint)</legend>
               {coverageOptions.map((option) => (
                 <label key={option.id} className={styles.choice} data-checked={fields.coverage === option.id}>
                   <input
@@ -406,38 +445,7 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
               ))}
               {fieldError('coverage')}
             </fieldset>
-
-            <div className={styles.row}>
-              <div className={styles.field}>
-                <label htmlFor={id('filmPreference')}>
-                  Film <span className={styles.optional}>(optional)</span>
-                </label>
-                <select
-                  {...aria('filmPreference')}
-                  value={fields.filmPreference}
-                  onChange={(e) => update('filmPreference', e.target.value as EnquiryFields['filmPreference'])}
-                >
-                  <option value="">No preference</option>
-                  {filmPreferenceOptions.map((o) => (
-                    <option key={o.id} value={o.id}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className={styles.field}>
-                <label htmlFor={id('preferredDate')}>
-                  Preferred date <span className={styles.optional}>(optional)</span>
-                </label>
-                <input
-                  {...aria('preferredDate')}
-                  type="date"
-                  value={fields.preferredDate}
-                  onChange={(e) => update('preferredDate', e.target.value)}
-                />
-                {fieldError('preferredDate')}
-              </div>
-            </div>
+            ) : null}
           </>
         ) : (
           <div className={styles.rowRoll}>

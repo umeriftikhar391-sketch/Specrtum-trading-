@@ -6,7 +6,7 @@ import { PageHero } from '@/components/ui/PageHero'
 import { business, hasPhone, hasWhatsApp, phoneDisplay, phoneHref, whatsappLink } from '@/config/business'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contact & Get a PPF Quote',
+  title: 'Contact & Get a Quote',
   description:
     'Request a quote for 3M™ paint protection film installation or a film roll. Share your vehicle, the coverage and film you want, and a preferred date.',
   path: '/contact',

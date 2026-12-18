@@ -1,4 +1,7 @@
-/** FAQ answers draw only on the 3M documents and the client catalogue; open questions are TODOs. */
+/**
+ * FAQ answers draw on the 3M documents and the client's statements. Exceptions, all general
+ * knowledge: ceramic coating vs PPF, installation timing, and the limits of self-healing.
+ */
 
 export interface Faq {
   q: string
@@ -12,7 +15,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'Will people be able to see it?',
-    a: 'The gloss films are made to be virtually invisible. Scotchgard™ Pro Series 200 Gloss pairs high gloss and excellent clarity with low orange peel, so the paint underneath stays the star.',
+    a: 'Series 50 and Pro Series 200 are made to be virtually invisible. Scotchgard™ Pro Series 200 Gloss pairs high gloss and excellent clarity with low orange peel, so the paint underneath stays the star.',
   },
   {
     q: 'Gloss or matte?',
@@ -24,7 +27,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'How long is it warranted?',
-    a: 'The warranty backed by 3M* covers yellowing, bubbling and cracking: 10 years for Pro Series 200 and Series 150, 7 years for Series 100, and 5 years for Series 50. Terms and conditions apply; see the Warranty page.',
+    a: 'The warranty backed by 3M* covers yellowing, bubbling and cracking: 10 years for Pro Series 200 and Protection Wrap Film, 7 years for Series 100, and 5 years for Series 50. 3M™ automotive window films carry a limited lifetime warranty. Terms and conditions apply; see the Warranty page.',
   },
   {
     q: 'How do I wash a car with PPF?',
@@ -51,11 +54,23 @@ export const faqs: readonly Faq[] = [
     a: 'You can ask for a quote on high-impact areas, such as the hood, front bumper and mirrors, or on the full vehicle. Choose a package in the quote form and add any panels you have in mind as a note.',
   },
   {
-    q: 'Do the displayed prices include installation?',
-    a: 'No. The prices shown are for film rolls only and are per roll. They exclude GST, and delivery charges apply. Installation is quoted separately for your vehicle.',
+    q: 'How much does it cost?',
+    a: 'Every job is quoted for your vehicle: the price depends on the product, the car and how much of it is covered. Send the quote form and we reply with a price.',
+  },
+  {
+    q: 'Will window film affect my phone or GPS?',
+    a: '3M™ Crystalline™, Ceramic IR and Color Stable window films are non-metallized, so 3M states they do not interfere with mobile devices, GPS or satellite radio. Ceramic IR is also stated as compatible with 5G.',
+  },
+  {
+    q: 'How dark can my window film be?',
+    a: 'Each series comes in several shades, named by how much visible light passes through: a 70 lets through about 70%, a 5 about 5%. Window tint rules vary, so ask us which shades suit your vehicle and local regulations.',
+  },
+  {
+    q: 'Car wrap film or Protection Wrap Film?',
+    a: 'Car wrap film changes your car’s colour and finish. 3M™ Protection Wrap Film is colored paint protection film: it changes the colour and also protects the paint underneath, with a 10-year warranty backed by 3M*.',
   },
   {
     q: 'What should I share to get a quote?',
-    a: 'For installation, share your vehicle’s make, model and year, and the coverage you want. For a film roll, share the film series and how many rolls you need.',
+    a: 'For installation, share your vehicle’s make, model and year, the product you are interested in and, for paint protection film, the coverage you want. For a film roll, share the film series and how many rolls you need.',
   },
 ]

@@ -233,27 +233,24 @@ h3 {
   background: var(--blue-press);
 }
 
+/* The page is dark by default; light (paper) sections switch the ghost button to dark ink */
 .btn-ghost {
-  border-color: var(--line-strong);
-  color: var(--ink);
+  border-color: var(--line-dark-strong);
+  color: var(--ink-on-dark);
   background: transparent;
 }
 
 .btn-ghost:hover {
-  border-color: var(--ink);
-}
-
-.on-dark .btn-ghost,
-.section-dark .btn-ghost,
-.section-raised .btn-ghost {
-  border-color: var(--line-dark-strong);
-  color: var(--ink-on-dark);
-}
-
-.on-dark .btn-ghost:hover,
-.section-dark .btn-ghost:hover,
-.section-raised .btn-ghost:hover {
   border-color: var(--ice);
+}
+
+.section-paper .btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.section-paper .btn-ghost:hover {
+  border-color: var(--ink);
 }
 
 .btn:disabled,

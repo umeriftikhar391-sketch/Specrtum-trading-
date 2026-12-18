@@ -24,9 +24,9 @@ const inter = Inter({
   display: 'swap',
 })
 
-const title = '3M™ Paint Protection Film & Gloss Rolls | Spectrum Trading'
+const title = '3M™ Window Film, PPF & Wrap Film | Spectrum Trading'
 const description =
-  'Get a quote for 3M™ and Scotchgard™ paint protection film installed on your vehicle, or enquire about 3M™ film rolls. Warranty backed by 3M*.'
+  '3M™ Authorized Dealer for automotive window film, paint protection film, car wrap film and colored PPF, installed on your vehicle. Get a quote.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),

@@ -50,7 +50,7 @@ export const packages: readonly CoveragePackage[] = [
   {
     id: 'full-front',
     name: 'Full front',
-    summary: 'The full hood, front bumper, front fenders and mirror backs, with no visible film line across the hood.',
+    summary: 'The full hood, front bumper, front fenders and mirror backs, covering the whole hood rather than its leading edge.',
     zones: ['hood', 'bumpers', 'fenders', 'mirrors'],
   },
   {

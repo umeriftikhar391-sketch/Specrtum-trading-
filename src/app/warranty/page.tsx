@@ -3,12 +3,23 @@ import { pageMeta } from '@/lib/meta'
 import s from '@/components/sections/Sections.module.css'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { PageHero } from '@/components/ui/PageHero'
-import { care, claimSteps, conditions, covered, notCovered, remedy, warrantyFootnote, warrantyTerms } from '@/data/warranty'
+import { Downloads } from '@/components/sections/Catalogue'
+import {
+  care,
+  claimSteps,
+  conditions,
+  covered,
+  notCovered,
+  remedy,
+  warrantyDoc,
+  warrantyFootnote,
+  warrantyTerms,
+} from '@/data/warranty'
 
 export const metadata: Metadata = pageMeta({
   title: 'Warranty Backed by 3M™',
   description:
-    'Up to 10 years against yellowing, bubbling and cracking. What the warranty backed by 3M* covers, what it excludes and how to make a claim.',
+    'Warranty backed by 3M* for PPF, colored PPF and window film: what it covers, what it excludes, and how to make a claim.',
   path: '/warranty',
 })
 
@@ -17,8 +28,8 @@ export default function WarrantyPage() {
     <>
       <PageHero
         eyebrow="Warranty"
-        title={['Up to 10 years,', 'backed by 3M*.']}
-        lede="A plain-language summary of the 3M™ paint protection film warranty. The 3M terms are the authority."
+        title={['Warranty,', 'backed by 3M*.']}
+        lede="A plain-language summary of the 3M™ warranties on our products. The 3M terms are the authority."
         image="waterDrop"
         crumbs={[
           { name: 'Home', path: '/' },
@@ -43,9 +54,7 @@ export default function WarrantyPage() {
                   {warrantyTerms.map((t) => (
                     <tr key={t.film}>
                       <th scope="row">{t.film}</th>
-                      <td>
-                        {t.years} years{'note' in t ? <span className="note"> {t.note}</span> : null}
-                      </td>
+                      <td>{t.term}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -70,7 +79,7 @@ export default function WarrantyPage() {
       <section className="section section-raised" aria-labelledby="conditions-title">
         <div className={`container ${s.grid2}`}>
           <div className={s.prose} data-reveal>
-            <h2 id="conditions-title">Conditions</h2>
+            <h2 id="conditions-title">Conditions (PPF and Protection Wrap Film)</h2>
             <ul className={s.ticks}>
               {conditions.map((c) => (
                 <li key={c}>{c}</li>
@@ -126,7 +135,11 @@ export default function WarrantyPage() {
               </li>
             ))}
           </ul>
-          <p className={`note ${s.headLink}`}>{warrantyFootnote}</p>
+          <p className={`note ${s.headLink}`}>
+            {warrantyFootnote} The coverage, conditions and exclusions above are from 3M’s paint protection film and
+            Protection Wrap Film warranty. Ask us for the window film warranty terms.
+          </p>
+          <Downloads docs={[warrantyDoc]} id="warranty" title="3M warranty document" />
         </div>
       </section>
       <CtaBanner />

@@ -1,6 +1,6 @@
 import { packages, type PackageId } from '@/data/coverage'
-import { type FilmId, filmFullName, formatPkr, getFilm, pricingTerms } from '@/data/films'
-import { getProduct, type ProductSlug, products } from '@/data/products'
+import { type FilmId, filmFullName, getFilm } from '@/data/films'
+import { categories, getCategory, getProduct, type ProductSlug, products } from '@/data/products'
 
 export type EnquiryType = 'installation' | 'roll'
 export type Coverage = PackageId
@@ -11,10 +11,26 @@ export const coverageOptions: ReadonlyArray<{ id: Coverage; label: string; hint:
   hint: p.summary,
 }))
 
+/** Products grouped by category, for the form's product picker. */
+export const filmPreferenceGroups: ReadonlyArray<{ label: string; options: ReadonlyArray<{ id: ProductSlug; label: string }> }> =
+  categories
+    .map((c) => ({
+      label: c.name,
+      options: products.filter((p) => p.category === c.id).map((p) => ({ id: p.slug, label: p.shortName })),
+    }))
+    .filter((g) => g.options.length > 0)
+
 export const filmPreferenceOptions: ReadonlyArray<{ id: ProductSlug | 'unsure'; label: string }> = [
-  ...products.map((p) => ({ id: p.slug, label: `${p.shortName} (${p.warrantyYears}-year warranty)` })),
+  ...products.map((p) => ({ id: p.slug, label: p.shortName })),
   { id: 'unsure', label: 'Not sure yet, advise me' },
 ]
+
+/** Coverage packages only apply to film fitted over paint (PPF, colored PPF), or when no product is chosen. */
+export function needsCoverage(filmPreference: EnquiryFields['filmPreference']): boolean {
+  if (!filmPreference || filmPreference === 'unsure') return true
+  const product = getProduct(filmPreference)
+  return product ? Boolean(getCategory(product.category)?.usesCoverage) : true
+}
 
 export type QuoteIntent =
   | { type: 'installation'; coverage?: Coverage; filmPreference?: ProductSlug }
@@ -104,7 +120,7 @@ export function validateEnquiry(f: EnquiryFields, now: Date = new Date()): Field
     if (!year) errors.year = 'Enter the model year.'
     else if (!/^\d{4}$/.test(year) || +year < 1950 || +year > currentYear + 1)
       errors.year = `Enter a year between 1950 and ${currentYear + 1}.`
-    if (!f.coverage) errors.coverage = 'Choose the coverage you want quoted.'
+    if (!f.coverage && needsCoverage(f.filmPreference)) errors.coverage = 'Choose the coverage you want quoted.'
     if (f.preferredDate && f.preferredDate < todayIso(now)) errors.preferredDate = 'Choose today or a later date.'
   } else {
     if (!f.film) errors.film = 'Choose a film series.'
@@ -130,16 +146,15 @@ export function composeMessage(f: EnquiryFields): string {
   const lines: string[] = []
   if (f.type === 'installation') {
     const coverage = coverageOptions.find((c) => c.id === f.coverage)
+    const product = f.filmPreference && f.filmPreference !== 'unsure' ? getProduct(f.filmPreference) : undefined
     const preference =
-      f.filmPreference === 'unsure'
-        ? 'Not sure yet, please advise'
-        : f.filmPreference
-          ? (getProduct(f.filmPreference)?.shortName ?? '')
-          : ''
+      f.filmPreference === 'unsure' ? 'Not sure yet, please advise' : product ? `${product.family} ${product.name}` : ''
     const vehicle = [f.year, f.make, f.model].map((v) => v.trim()).filter(Boolean).join(' ')
-    lines.push('Hello Spectrum Trading, I would like a quote for PPF installation.', '')
+    const what = product ? (getCategory(product.category)?.name.toLowerCase() ?? 'film') : 'film'
+    lines.push(`Hello Spectrum Trading, I would like a quote for ${what} installation.`, '')
     lines.push(line('Name', f.name), line('Phone', f.phone), line('Email', f.email), line('City', f.city))
-    lines.push(line('Vehicle', vehicle), line('Coverage', coverage ? coverage.label : ''), line('Film', preference))
+    const coverageText = coverage && needsCoverage(f.filmPreference) ? coverage.label : ''
+    lines.push(line('Vehicle', vehicle), line('Film', preference), line('Coverage', coverageText))
     lines.push(line('Preferred date', f.preferredDate))
   } else {
     const film = getFilm(f.film)
@@ -148,10 +163,9 @@ export function composeMessage(f: EnquiryFields): string {
     lines.push(line('Name', f.name), line('Phone', f.phone), line('Email', f.email), line('City', f.city))
     if (film) {
       lines.push(`Film: ${filmFullName(film)}${film.capSheet ? ', with cap sheet' : ''}, ${film.size}`)
-      lines.push(`Listed price: ${formatPkr(film.pricePkr)} per roll`)
     }
     if (qty > 0) lines.push(`Quantity: ${qty} ${qty === 1 ? 'roll' : 'rolls'}`)
-    lines.push(`Noted: ${pricingTerms}`)
+    lines.push('Please send me a price.')
   }
   lines.push(line('Notes', f.notes))
   // Keep the one blank line after the greeting; drop the empty lines of skipped fields.

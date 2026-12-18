@@ -8,12 +8,19 @@ export const warrantyFootnote =
   '*Terms and conditions apply. See our Warranty page or ask our installer for full details.'
 
 export const warrantyTerms = [
-  { film: 'Scotchgard™ Pro Series 200 Gloss and Matte', years: 10 },
-  { film: '3M™ Paint Protection Film Series 150 Gloss', years: 10 },
-  { film: '3M™ Paint Protection Film Series 100 Gloss', years: 7 },
-  { film: '3M™ Paint Protection Film Series 50 Gloss', years: 5, note: 'Per the 3M India Series 50 brochure.' },
-  { film: '3M™ Protection Wrap Film Series', years: 10 },
+  { film: 'Scotchgard™ Paint Protection Film Pro Series 200 Gloss and Matte', term: '10 years' },
+  { film: '3M™ Paint Protection Film Series 100 Gloss', term: '7 years' },
+  { film: '3M™ Paint Protection Film Series 50 Gloss', term: '5 years' },
+  { film: '3M™ Protection Wrap Film Series (colored PPF)', term: '10 years' },
+  { film: '3M™ Automotive Window Film: Crystalline™, Ceramic IR and Color Stable', term: 'Limited lifetime' },
 ] as const
+
+/** The coverage, conditions and exclusions below are from the PPF / Protection Wrap Film warranty document. */
+export const warrantyDoc = {
+  label: 'Warranty information (PPF and Protection Wrap Film)',
+  href: '/docs/3m-ppf-protection-wrap-warranty-information.pdf',
+  size: '0.3 MB',
+}
 
 export const covered = ['Yellowing', 'Bubbling', 'Cracking'] as const
 

@@ -5,9 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { business, hasPhone, phoneDisplay, phoneHref } from '@/config/business'
-import { packages } from '@/data/coverage'
 import { media } from '@/data/media'
-import { products } from '@/data/products'
+import { categories, productsIn } from '@/data/products'
 import { primaryNav } from '@/data/site'
 import { Arrow } from './Arrow'
 import { Wordmark } from './Wordmark'
@@ -153,44 +152,38 @@ export function Header() {
                     </svg>
                   </button>
                   <div id="films-menu" className={styles.mega} hidden={!megaOpen}>
-                    <div className={`container ${styles.megaInner}`}>
-                      <div>
-                        <p className={styles.megaHead}>Paint protection films</p>
-                        <ul className={styles.megaFilms}>
-                          {products.map((p) => (
-                            <li key={p.slug}>
-                              <Link href={`/films/${p.slug}`} className={styles.megaFilm}>
-                                <span className={styles.megaThumb}>
-                                  <Image src={media[p.image].src} alt="" width={96} height={64} sizes="96px" />
-                                </span>
-                                <span>
-                                  <span className={styles.megaName}>{p.shortName}</span>
-                                  <span className={styles.megaMeta}>
-                                    {p.tier} · {p.warrantyYears}-year warranty
-                                  </span>
-                                </span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                        <Link href="/films" className={`link ${styles.megaAll}`}>
-                          Compare all films
-                          <Arrow />
-                        </Link>
-                      </div>
-                      <div>
-                        <p className={styles.megaHead}>Coverage packages</p>
-                        <ul className={styles.megaPackages}>
-                          {packages.map((pkg) => (
-                            <li key={pkg.id}>
-                              <Link href={`/coverage#${pkg.id}`} className={styles.megaPackage}>
-                                <span className={styles.megaName}>{pkg.name}</span>
-                                <span className={styles.megaMeta}>{pkg.summary}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                    <div className={`container ${styles.megaCats}`}>
+                      {categories.map((c) => (
+                        <div key={c.id} className={styles.megaCat}>
+                          <Link href={`/films/${c.id}`} className={styles.megaCatHead}>
+                            <span className={styles.megaThumb}>
+                              <Image src={media[c.image].src} alt="" width={96} height={64} sizes="96px" />
+                            </span>
+                            <span className={styles.megaName}>{c.name}</span>
+                          </Link>
+                          <ul>
+                            {productsIn(c.id).map((p) => (
+                              <li key={p.slug}>
+                                <Link href={`/films/${p.slug}`} className={styles.megaItemLink}>
+                                  {p.shortName}
+                                  <span className={styles.megaMeta}> · {p.tier}</span>
+                                </Link>
+                              </li>
+                            ))}
+                            {productsIn(c.id).length === 0 ? (
+                              <li>
+                                <Link href={`/films/${c.id}`} className={styles.megaItemLink}>
+                                  Ranges on request
+                                </Link>
+                              </li>
+                            ) : null}
+                          </ul>
+                        </div>
+                      ))}
+                      <Link href="/films" className={`link ${styles.megaAll}`}>
+                        All products and data sheets
+                        <Arrow />
+                      </Link>
                     </div>
                   </div>
                 </li>

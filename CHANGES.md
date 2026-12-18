@@ -1,4 +1,28 @@
-# Redesign v2: what changed
+# Catalogue restructure (branch `revamp/premium-ui`)
+
+Built from the owner's notes and the 3M window film data sheets.
+
+## What changed
+
+- **Four product categories**, each with its own page under `/films/`:
+  - Paint Protection Film: Series 50, Series 100 and Scotchgard™ Pro Series 200.
+  - Automotive Window Film: Crystalline, Ceramic IR, Color Stable IR and FX-ST.
+  - Car Wrap Film: ranges are quoted on request.
+  - Protection Wrap Film (colored PPF).
+- **Dealer statement** on Home, Films, About and in the footer: "Spectrum Trading is an Authorized Dealer for 3M™ Personal Auto Products…".
+- **Series 150 removed.** `/films/series-150` redirects to `/films/paint-protection-film`.
+- **Gallery removed.** `/gallery` redirects to `/films`.
+- **No prices anywhere.** The pricing table, roll prices, PKR text and the schema `priceRange`/`offers` are gone. Every product has a Get a Quote button, and roll enquiries now ask for a price.
+- **Product bulletins and data sheets.** Nine 3M PDFs are in `public/docs/` and linked from each product page, each category page and the Warranty page.
+- **Window film pages** have an "At a glance" spec table, a per-shade performance table and a four-film comparison.
+- **Product page clean-up.** The Series 50 "brochure" note and the empty "Specifications not published" section are gone; a spec section only appears when 3M publishes figures.
+- **Quote form.** Product is chosen first, grouped by category. The coverage question only appears for PPF and Protection Wrap Film.
+- **Mega menu.** It now shows the four categories, each with its products.
+- **Warranty page.** It now covers window film (limited lifetime) and links the 3M warranty document.
+- **FAQ additions:** window film and phone/GPS signal, how dark window film can be, and car wrap film versus Protection Wrap Film.
+- **Photos.** Six new free photos, credited in `public/images/CREDITS.md`.
+
+# Earlier: Redesign v2
 
 Branch `redesign-v2`, one commit per section, starting from the baseline commit on `main`.
 

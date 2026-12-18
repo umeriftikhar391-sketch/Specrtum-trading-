@@ -23,8 +23,7 @@ export function organizationSchema() {
     logo: url('/icon.svg'),
     image: url('/opengraph-image'),
     description:
-      '3M™ Authorized Dealer installing 3M™ and Scotchgard™ paint protection film and supplying 3M™ film rolls.',
-    priceRange: 'PKR',
+      '3M™ Authorized Dealer for personal auto products: automotive window film, paint protection film, car wrap film and Protection Wrap Film (colored PPF).',
     ...(phone ? { telephone: `+${phone}` } : {}),
     ...(email ? { email } : {}),
     ...(hasAddress
@@ -61,7 +60,6 @@ export function breadcrumbSchema(items: ReadonlyArray<{ name: string; path: stri
 }
 
 export function productSchema(p: Product) {
-  const roll = p.rolls[0]
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -70,18 +68,6 @@ export function productSchema(p: Product) {
     description: p.summary,
     url: url(`/films/${p.slug}`),
     image: url('/opengraph-image'),
-    ...(roll
-      ? {
-          offers: {
-            '@type': 'Offer',
-            price: roll.pricePkr,
-            priceCurrency: 'PKR',
-            availability: 'https://schema.org/InStock',
-            description: `Film roll, ${roll.size}, price per roll excluding GST`,
-            seller: { '@id': url('/#business') },
-          },
-        }
-      : {}),
   }
 }
 

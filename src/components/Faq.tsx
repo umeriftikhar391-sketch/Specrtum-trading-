@@ -14,7 +14,7 @@ export function Faq() {
             <div data-reveal>
               <p className="eyebrow">FAQ</p>
               <h2 id="faqs-title">FAQs</h2>
-              <p className={`lede ${styles.lede}`}>Short answers about the film, the prices and what a quote needs.</p>
+              <p className={`lede ${styles.lede}`}>Short answers about the films, the warranty and what a quote needs.</p>
               <p className={styles.more}>
                 <Link href="/faq" className="link">
                   All questions

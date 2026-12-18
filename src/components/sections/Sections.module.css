@@ -239,3 +239,96 @@
 .panelTitle {
   font-size: var(--step-1);
 }
+
+.cards4 {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .cards4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 75rem) {
+  .cards4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.downloads {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-l);
+}
+
+.downloads ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+@media (min-width: 48rem) {
+  .downloads ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.doc {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-m);
+  color: var(--paper);
+  text-decoration: none;
+  transition: border-color var(--dur-switch) ease, background var(--dur-switch) ease;
+}
+
+.doc:hover {
+  border-color: var(--blue-text);
+  background: rgba(94, 168, 255, 0.06);
+}
+
+.docIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-s);
+  background: rgba(94, 168, 255, 0.12);
+  color: var(--blue-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.docName {
+  display: block;
+  font-weight: 600;
+}
+
+.docMeta {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--muted-on-dark);
+}
+
+.shadeTable th,
+.shadeTable td {
+  width: auto;
+  white-space: nowrap;
+}
+
+.shadeTable thead th {
+  color: var(--paper);
+  font-weight: 600;
+}

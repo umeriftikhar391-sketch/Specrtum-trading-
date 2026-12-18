@@ -8,9 +8,9 @@ import { faqs } from '@/data/faqs'
 import { faqSchema } from '@/lib/schema'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Paint Protection Film FAQ',
+  title: 'FAQ: Window Film, PPF & Wrap Film',
   description:
-    'Answers about 3M™ paint protection film: visibility, gloss or matte, self-healing, warranty, washing, removal, prices and what a quote needs.',
+    'Answers about 3M™ paint protection film, window film and wrap film: visibility, warranty, care, removal, tint shades and what a quote needs.',
   path: '/faq',
 })
 
@@ -21,7 +21,7 @@ export default function FaqPage() {
       <PageHero
         eyebrow="FAQ"
         title={['Questions,', 'answered.']}
-        lede="Short answers about the film, the warranty, the prices and what a quote needs."
+        lede="Short answers about the films, the warranty and what a quote needs."
         crumbs={[
           { name: 'Home', path: '/' },
           { name: 'FAQ', path: '/faq' },

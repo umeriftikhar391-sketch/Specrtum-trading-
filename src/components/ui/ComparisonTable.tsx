@@ -1,16 +1,16 @@
 import Link from 'next/link'
-import { comparison, getProduct, specNote } from '@/data/products'
+import { type Comparison, getProduct } from '@/data/products'
 import { warrantyFootnote } from '@/data/warranty'
 import styles from './ComparisonTable.module.css'
 
-/** The four PPF films side by side, rendered from products.ts; Pro Series 200 highlighted. */
-export function ComparisonTable() {
+/** Products side by side, rendered from products.ts; the recommended column highlighted. */
+export function ComparisonTable({ table: comparison }: { table: Comparison }) {
   const cols = comparison.columns.map((slug) => getProduct(slug)!)
   return (
     <div className={styles.wrap} data-reveal>
-      <div className={styles.scroller} role="region" aria-label="Film comparison" tabIndex={0}>
+      <div className={styles.scroller} role="region" aria-label={comparison.title} tabIndex={0}>
         <table className={styles.table}>
-          <caption className="visually-hidden">Comparison of 3M™ and Scotchgard™ paint protection films</caption>
+          <caption className="visually-hidden">{comparison.title}</caption>
           <thead>
             <tr>
               <th scope="col">
@@ -44,7 +44,7 @@ export function ComparisonTable() {
         </table>
       </div>
       <p className="note">
-        {specNote} {comparison.note} {warrantyFootnote}
+        {comparison.note} {comparison.rows.some((r) => r.label.includes('*')) ? warrantyFootnote : null}
       </p>
     </div>
   )

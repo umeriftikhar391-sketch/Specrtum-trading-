@@ -7,6 +7,7 @@ import { Pic } from '@/components/ui/Pic'
 import { ProcessSection } from '@/components/sections/Explainers'
 import { StatBand } from '@/components/ui/StatBand'
 import { dealerLine } from '@/config/business'
+import { dealerScope } from '@/data/products'
 
 export const metadata: Metadata = pageMeta({
   title: 'About Us',
@@ -34,8 +35,8 @@ export default function AboutPage() {
             <p className="eyebrow">Who we are</p>
             <h2 id="story-title">Spectrum Trading</h2>
             <p>
-              We supply 3M™ paint protection film rolls and install 3M™ and Scotchgard™ film on cars, from a few
-              high-impact panels to the full body.
+              {dealerScope} We supply and install them on cars, from window tint and a few high-impact panels of
+              paint protection film to a full-body wrap.
             </p>
             <p className={s.todo}>
               TODO: company story, year founded, city, team and installer experience. Spectrum Trading to supply; no
@@ -43,8 +44,9 @@ export default function AboutPage() {
             </p>
             <h3>Why we choose 3M™ film</h3>
             <p>
-              3M publishes the physical properties of its films and backs them with a written warranty against
-              yellowing, bubbling and cracking. That lets us tell you exactly what you are buying.
+              3M publishes data sheets and product bulletins for its films, and backs them with a written warranty.
+              That lets us tell you exactly what you are buying, and you can read the same documents on our product
+              pages.
             </p>
           </div>
           <figure data-reveal>
