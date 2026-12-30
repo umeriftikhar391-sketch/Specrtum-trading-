@@ -5,7 +5,7 @@
  */
 
 export const warrantyFootnote =
-  '*Terms and conditions apply. See our Warranty page or ask our installer for full details.'
+  '*Terms and conditions apply. See our Warranty page or ask us for full details.'
 
 export const warrantyTerms = [
   { film: 'Scotchgard™ Paint Protection Film Pro Series 200 Gloss and Matte', term: '10 years' },
@@ -53,7 +53,7 @@ export const claimSteps = [
   },
   {
     title: 'Write to us within 2 weeks',
-    body: 'Send the photos and your signed Record of Installation to us in writing. We may ask for a small sample of the film.',
+    body: 'Send the photos and the Record of Installation your installer signed to us in writing. We may ask for a small sample of the film.',
   },
   {
     title: 'We handle the claim with 3M',

@@ -43,11 +43,15 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'How do I make a warranty claim?',
-    a: 'Photograph the defect and tell us in writing within 2 weeks of it appearing, with your signed Record of Installation. We check the film and pass the claim to 3M. Full steps are on the Warranty page.',
+    a: 'Photograph the defect and tell us in writing within 2 weeks of it appearing, with the Record of Installation your installer signed. We check the film and pass the claim to 3M. Full steps are on the Warranty page.',
+  },
+  {
+    q: 'Do you install the film?',
+    a: 'No. We supply genuine 3M™ film. Installation is done by our network of detailing and installation partners, including 3M Approved Autocare Centers. See the Installer Network page.',
   },
   {
     q: 'How long does an installation take?',
-    a: 'It depends on the vehicle and the coverage you choose. The film is applied wet and needs time to settle, so we confirm timing with your quote.',
+    a: 'It depends on the vehicle and the coverage you choose. The film is applied wet and needs time to settle, so your installer confirms the timing.',
   },
   {
     q: 'What coverage can I ask about?',
@@ -55,7 +59,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Every job is quoted for your vehicle: the price depends on the product, the car and how much of it is covered. Send the quote form and we reply with a price.',
+    a: 'Every enquiry is quoted for your vehicle: the price depends on the product, the car and how much of it is covered. Send the quote form and we reply with a price.',
   },
   {
     q: 'Will window film affect my phone or GPS?',
@@ -71,6 +75,6 @@ export const faqs: readonly Faq[] = [
   },
   {
     q: 'What should I share to get a quote?',
-    a: 'For installation, share your vehicle’s make, model and year, the product you are interested in and, for paint protection film, the coverage you want. For a film roll, share the film series and how many rolls you need.',
+    a: 'For film for your car, share your vehicle’s make, model and year, the product you are interested in and, for paint protection film, the coverage you want. For a film roll, share the film series and how many rolls you need.',
   },
 ]

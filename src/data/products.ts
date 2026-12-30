@@ -1,5 +1,5 @@
 /**
- * 3M™ personal auto products sold and installed by Spectrum Trading, from the 3M documents
+ * 3M™ personal auto products supplied by Spectrum Trading, from the 3M documents
  * supplied by the client. Every value cites its source; nothing here is estimated.
  * No prices are published on the site: every product leads to a quote.
  *
@@ -166,10 +166,11 @@ export const products: readonly Product[] = [
     name: 'Series 50 Gloss',
     shortName: 'Series 50',
     tier: 'Essential',
-    summary: 'A clear 185-micron gloss film that guards the panels that take the most hits.',
+    summary: 'A clear 7.5 mil gloss film that guards the panels that take the most hits.',
     finishes: ['Gloss'],
     warranty: '5-year warranty',
-    thickness: '185 micron',
+    // Set to 7.5 mil at the client's request (2026-12-24). BR50 states 185 micron (about 7.3 mil).
+    thickness: '7.5 mil',
     benefits: [
       'Protects paint against chips, scratches, stains and the elements',
       'High-gloss, virtually invisible finish',
@@ -476,7 +477,6 @@ export const products: readonly Product[] = [
 export interface Comparison {
   title: string
   columns: readonly ProductSlug[]
-  recommended: ProductSlug
   rows: ReadonlyArray<{ label: string; values: readonly string[] }>
   note: string
 }
@@ -485,10 +485,9 @@ export interface Comparison {
 export const ppfComparison: Comparison = {
   title: 'Paint protection films compared',
   columns: ['series-50', 'series-100', 'pro-series-200'],
-  recommended: 'pro-series-200',
   rows: [
     { label: 'Tier', values: ['Essential', 'Value', 'Flagship'] },
-    { label: 'Thickness', values: ['185 micron', '7.5 mil', '7.9 mil'] },
+    { label: 'Thickness', values: ['7.5 mil', '7.5 mil', '7.9 mil'] },
     { label: 'Finish', values: ['Gloss', 'Gloss', 'Gloss or matte'] },
     { label: 'Clarity', values: ['Virtually invisible', 'Good', 'Crystal clear'] },
     { label: 'Stain resistance', values: ['Protects against stains', 'Good', 'Exceptional'] },
@@ -504,7 +503,6 @@ export const ppfComparison: Comparison = {
 export const windowComparison: Comparison = {
   title: 'Window films compared',
   columns: ['crystalline', 'ceramic-ir', 'color-stable-ir', 'fx-st'],
-  recommended: 'crystalline',
   rows: [
     {
       label: 'Technology',
