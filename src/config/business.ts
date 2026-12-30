@@ -54,6 +54,6 @@ export function phoneDisplay(): string {
 
 export const dealerLine = business.authorizedDealer
   ? `${business.name} is a 3M™ Authorized Dealer.`
-  : `${business.name} is an independent installer.`
+  : `${business.name} is an independent film supplier.`
 
 export const trademarkLine = '3M and Scotchgard are trademarks of 3M Company.'

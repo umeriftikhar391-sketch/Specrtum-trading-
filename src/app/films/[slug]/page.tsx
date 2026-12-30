@@ -75,7 +75,7 @@ function CategoryPage({ category }: { category: Category }) {
           { name: category.name, path: `/films/${category.id}` },
         ]}
       >
-        <QuoteLink intent={{ type: 'installation' }} className="btn btn-primary">
+        <QuoteLink intent={{ type: 'vehicle' }} className="btn btn-primary">
           Get a Quote
           <Arrow />
         </QuoteLink>
@@ -104,7 +104,7 @@ function ProductPage({ p }: { p: Product }) {
           { name: p.shortName, path: `/films/${p.slug}` },
         ]}
       >
-        <QuoteLink intent={{ type: 'installation', filmPreference: p.slug }} className="btn btn-primary">
+        <QuoteLink intent={{ type: 'vehicle', filmPreference: p.slug }} className="btn btn-primary">
           Get a Quote for {p.shortName}
           <Arrow />
         </QuoteLink>
@@ -148,7 +148,7 @@ function ProductPage({ p }: { p: Product }) {
                 {r.capSheet ? ', with cap sheet' : ''}
               </p>
             ))}
-            <QuoteLink intent={{ type: 'installation', filmPreference: p.slug }} className="btn btn-primary">
+            <QuoteLink intent={{ type: 'vehicle', filmPreference: p.slug }} className="btn btn-primary">
               Get a Quote
               <Arrow />
             </QuoteLink>

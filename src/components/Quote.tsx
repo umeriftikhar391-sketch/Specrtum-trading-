@@ -14,7 +14,7 @@ export function Quote() {
                 Get a Quote for Your Vehicle.
               </h2>
               <p className={`lede ${styles.lede}`}>
-                Choose installation or a film roll and add a few details. Your message builds below as you type
+                Choose film for your car or a film roll and add a few details. Your message builds below as you type
                 {hasWhatsApp ? ', ready to send on WhatsApp.' : ', ready to copy and send.'}
               </p>
             </>

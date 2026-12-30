@@ -3,7 +3,7 @@ import { type Comparison, getProduct } from '@/data/products'
 import { warrantyFootnote } from '@/data/warranty'
 import styles from './ComparisonTable.module.css'
 
-/** Products side by side, rendered from products.ts; the recommended column highlighted. */
+/** Products side by side, rendered from products.ts. */
 export function ComparisonTable({ table: comparison }: { table: Comparison }) {
   const cols = comparison.columns.map((slug) => getProduct(slug)!)
   return (
@@ -17,13 +17,7 @@ export function ComparisonTable({ table: comparison }: { table: Comparison }) {
                 <span className="visually-hidden">Feature</span>
               </th>
               {cols.map((p) => (
-                <th
-                  key={p.slug}
-                  scope="col"
-                  data-recommended={p.slug === comparison.recommended}
-                  className={styles.colHead}
-                >
-                  {p.slug === comparison.recommended ? <span className={styles.rec}>Recommended</span> : null}
+                <th key={p.slug} scope="col" className={styles.colHead}>
                   <Link href={`/films/${p.slug}`}>{p.shortName}</Link>
                 </th>
               ))}
@@ -34,9 +28,7 @@ export function ComparisonTable({ table: comparison }: { table: Comparison }) {
               <tr key={row.label}>
                 <th scope="row">{row.label}</th>
                 {row.values.map((v, i) => (
-                  <td key={comparison.columns[i]} data-recommended={comparison.columns[i] === comparison.recommended}>
-                    {v}
-                  </td>
+                  <td key={comparison.columns[i]}>{v}</td>
                 ))}
               </tr>
             ))}

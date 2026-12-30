@@ -26,8 +26,7 @@ export function CategoryGrid({ id, headingId = 'categories-title' }: { id?: stri
           <p className="eyebrow">Products</p>
           <h2 id={headingId}>3M™ personal auto products</h2>
           <p className="lede">
-            Window film, paint protection film, wrap film and colored PPF, supplied and installed by an authorized
-            dealer. Every product is quoted for your car.
+            Window film, paint protection film, wrap film and colored PPF, supplied by an authorized dealer. Every product is quoted for your car.
           </p>
         </div>
         <ul className={styles.cards4}>
@@ -63,12 +62,12 @@ export function CategoryGrid({ id, headingId = 'categories-title' }: { id?: stri
   )
 }
 
-export function ProductGrid({ items, recommended }: { items: readonly Product[]; recommended?: string }) {
+export function ProductGrid({ items }: { items: readonly Product[] }) {
   return (
     <ul className={items.length === 4 ? styles.cards4 : styles.cards}>
       {items.map((p, i) => (
         <li key={p.slug}>
-          <FilmCard product={p} index={i} recommended={p.slug === recommended} />
+          <FilmCard product={p} index={i} />
         </li>
       ))}
     </ul>
@@ -141,11 +140,11 @@ export function CategorySection({ category, asPage = false }: { category: Catego
         </div>
 
         {items.length > 0 ? (
-          <ProductGrid items={items} recommended={table?.recommended} />
+          <ProductGrid items={items} />
         ) : (
           <div className={styles.panel} data-reveal>
             <p>Ranges, colours and finishes are available on request. Tell us your car and the look you want.</p>
-            <QuoteLink intent={{ type: 'installation' }} className="btn btn-primary">
+            <QuoteLink intent={{ type: 'vehicle' }} className="btn btn-primary">
               Get a Quote
               <Arrow />
             </QuoteLink>

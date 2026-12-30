@@ -387,8 +387,9 @@
   }
 }
 
+/* .actions raises specificity over the global .btn display; the bottom bar carries the quote button here */
 @media (max-width: 30rem) {
-  .cta {
+  .actions .cta {
     display: none;
   }
 }

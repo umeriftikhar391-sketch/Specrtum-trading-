@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Arrow } from '@/components/Arrow'
 import { pageMeta } from '@/lib/meta'
 import { Quote } from '@/components/Quote'
 import s from '@/components/sections/Sections.module.css'
@@ -8,7 +10,7 @@ import { business, hasPhone, hasWhatsApp, phoneDisplay, phoneHref, whatsappLink 
 export const metadata: Metadata = pageMeta({
   title: 'Contact & Get a Quote',
   description:
-    'Request a quote for 3M™ paint protection film installation or a film roll. Share your vehicle, the coverage and film you want, and a preferred date.',
+    'Contact Spectrum Trading for 3M™ film for your car or a film roll. Share your vehicle, the coverage and film you want, and a preferred date.',
   path: '/contact',
 })
 
@@ -20,12 +22,27 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={['Tell us about', 'your car.']}
-        lede="Request a quote for installation or a film roll. We reply with a price and a recommended film."
+        lede="Request a quote for 3M™ film for your car or a film roll. We reply with a price and help you choose."
         crumbs={[
           { name: 'Home', path: '/' },
           { name: 'Contact', path: '/contact' },
         ]}
-      />
+      >
+        <Link href="#quote" className="btn btn-primary">
+          Get a Quote
+          <Arrow />
+        </Link>
+        {hasPhone ? (
+          <a href={phoneHref()} className="btn btn-ghost">
+            Call Us
+          </a>
+        ) : null}
+        {hasWhatsApp ? (
+          <a href={whatsappLink()} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+            WhatsApp Us
+          </a>
+        ) : null}
+      </PageHero>
       <section className="section section-raised" aria-labelledby="reach-title">
         <div className="container">
           <h2 id="reach-title" className="visually-hidden">
@@ -68,7 +85,7 @@ export default function ContactPage() {
           {anyContact ? null : (
             <p className="lede">Use the form below. Your message is prepared for you to copy and send.</p>
           )}
-          {/* TODO: phone, WhatsApp number, email, studio address, map and opening hours are not yet confirmed. */}
+          {/* Phone, WhatsApp and email show here, in the header and in the footer once set in src/config/business.ts. */}
         </div>
       </section>
       <Quote />

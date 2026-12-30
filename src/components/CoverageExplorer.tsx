@@ -39,7 +39,7 @@ export function CoverageExplorer({ initial = 'full-front' }: { initial?: Package
             </label>
           ))}
         </fieldset>
-        <QuoteLink intent={{ type: 'installation', coverage: pkgId }} className="btn btn-primary">
+        <QuoteLink intent={{ type: 'vehicle', coverage: pkgId }} className="btn btn-primary">
           Quote {pkg.name.toLowerCase()}
           <Arrow />
         </QuoteLink>

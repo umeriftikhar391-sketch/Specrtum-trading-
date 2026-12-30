@@ -33,7 +33,7 @@ export function Hero() {
         <div className={styles.foot}>
           <div className={styles.copy}>
             <p className={styles.lead} data-hero-item>
-              Explore 3M™ paint protection film, window film and wrap film, and request an installation quote for your vehicle.
+              Explore 3M™ paint protection film, window film and wrap film, and request a quote for your vehicle.
             </p>
             <div className={styles.ctas} data-hero-item>
               <Link href="/contact#quote" className="btn btn-primary" data-magnetic>

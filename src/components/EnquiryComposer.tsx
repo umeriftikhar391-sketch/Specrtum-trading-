@@ -23,7 +23,7 @@ import { Arrow } from './Arrow'
 import styles from './EnquiryComposer.module.css'
 
 const typeOptions: ReadonlyArray<{ id: EnquiryType; label: string }> = [
-  { id: 'installation', label: 'Installation' },
+  { id: 'vehicle', label: 'Film for My Car' },
   { id: 'roll', label: 'Film Roll' },
 ]
 
@@ -51,10 +51,10 @@ function intentFromUrl(): Partial<EnquiryFields> | null {
     const roll = films.find((f) => f.id === q.get('roll'))
     return { type: 'roll', ...(roll ? { film: roll.id } : {}) }
   }
-  if (type === 'installation') {
+  if (type === 'vehicle') {
     const pkg = getPackage(q.get('coverage') ?? '')
     const film = getProduct(q.get('film') ?? '')
-    return { type: 'installation', ...(pkg ? { coverage: pkg.id } : {}), ...(film ? { filmPreference: film.slug } : {}) }
+    return { type: 'vehicle', ...(pkg ? { coverage: pkg.id } : {}), ...(film ? { filmPreference: film.slug } : {}) }
   }
   return null
 }
@@ -103,10 +103,10 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
     const onIntent = (event: Event) => {
       const intent = (event as CustomEvent<QuoteIntent>).detail
       setFields((prev) =>
-        intent.type === 'installation'
+        intent.type === 'vehicle'
           ? {
               ...prev,
-              type: 'installation',
+              type: 'vehicle',
               coverage: intent.coverage ?? prev.coverage,
               filmPreference: intent.filmPreference ?? prev.filmPreference,
             }
@@ -117,13 +117,13 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
 
       const film = intent.type === 'roll' ? films.find((f) => f.id === intent.film) : undefined
       const coverage =
-        intent.type === 'installation' ? coverageOptions.find((c) => c.id === intent.coverage) : undefined
+        intent.type === 'vehicle' ? coverageOptions.find((c) => c.id === intent.coverage) : undefined
       setAnnouncement(
         film
           ? `Film Roll enquiry selected: ${film.name}.`
           : coverage
-            ? `Installation enquiry selected: ${coverage.label}.`
-            : 'Installation enquiry selected.',
+            ? `Film for My Car enquiry selected: ${coverage.label}.`
+            : 'Film for My Car enquiry selected.',
       )
 
       const section = document.getElementById('quote')
@@ -344,7 +344,7 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
       </div>
 
       <div key={fields.type} className={styles.variant}>
-        {fields.type === 'installation' ? (
+        {fields.type === 'vehicle' ? (
           <>
             <div className={styles.rowThree}>
               <div className={styles.field}>
@@ -409,7 +409,7 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
               </div>
               <div className={styles.field}>
                 <label htmlFor={id('preferredDate')}>
-                  Preferred date <span className={styles.optional}>(optional)</span>
+                  Needed by <span className={styles.optional}>(optional)</span>
                 </label>
                 <input
                   {...aria('preferredDate')}
@@ -487,7 +487,7 @@ export function EnquiryComposer({ whatsappNumber, intro }: { whatsappNumber: str
           type="text"
           maxLength={500}
           value={fields.notes}
-          placeholder={fields.type === 'installation' ? 'Any panels you have in mind' : 'Delivery city or timing'}
+          placeholder={fields.type === 'vehicle' ? 'Any panels you have in mind' : 'Delivery city or timing'}
           onChange={(e) => update('notes', e.target.value)}
         />
         {fieldError('notes')}

@@ -16,7 +16,7 @@ export function organizationSchema() {
   const hasAddress = Boolean(address.street && address.city)
   return {
     '@context': 'https://schema.org',
-    '@type': 'AutoRepair',
+    '@type': 'AutoPartsStore',
     '@id': url('/#business'),
     name: business.name,
     url: url('/'),
@@ -75,8 +75,8 @@ export function serviceSchema(pkg: CoveragePackage) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `${pkg.name} paint protection film installation`,
-    serviceType: 'Paint protection film installation',
+    name: `${pkg.name} paint protection film`,
+    serviceType: 'Paint protection film supply',
     description: pkg.summary,
     provider: { '@id': url('/#business') },
     url: url('/coverage'),

@@ -22,8 +22,8 @@ export function ProcessSection() {
       <div className="container">
         <div className="section-head" data-reveal>
           <p className="eyebrow">Process</p>
-          <h2 id="process-title">From enquiry to handover</h2>
-          <p className="lede">Five steps, and you know what happens at each one.</p>
+          <h2 id="process-title">From enquiry to fitted film</h2>
+          <p className="lede">We supply the film, and our installation partners fit it.</p>
         </div>
         <ProcessSteps />
       </div>

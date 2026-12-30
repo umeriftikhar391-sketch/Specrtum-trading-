@@ -13,7 +13,7 @@ import { serviceSchema } from '@/lib/schema'
 export const metadata: Metadata = pageMeta({
   title: 'PPF Coverage Packages',
   description:
-    'Partial front, full front, full body or custom: see which panels each paint protection film package covers and request an installation quote.',
+    'Partial front, full front, full body or custom: see which panels each paint protection film package covers and request a film quote.',
   path: '/coverage',
 })
 
@@ -61,7 +61,7 @@ export default function CoveragePage() {
                     ))}
                   </ul>
                 ) : null}
-                <QuoteLink intent={{ type: 'installation', coverage: p.id }} className="btn btn-ghost">
+                <QuoteLink intent={{ type: 'vehicle', coverage: p.id }} className="btn btn-ghost">
                   Quote for {p.name}
                 </QuoteLink>
               </li>

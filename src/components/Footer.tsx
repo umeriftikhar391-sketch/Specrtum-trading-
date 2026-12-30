@@ -17,6 +17,7 @@ import styles from './Footer.module.css'
 const company = [
   { href: '/coverage', label: 'Coverage packages' },
   { href: '/warranty', label: 'Warranty' },
+  { href: '/installer-network', label: 'Installer Network' },
   { href: '/about', label: 'About' },
 ]
 

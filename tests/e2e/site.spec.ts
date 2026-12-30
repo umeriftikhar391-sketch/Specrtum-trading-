@@ -68,7 +68,7 @@ test('skip link moves focus to main content', async ({ page, browserName }) => {
 test('quote link on a film page preselects the film in the form', async ({ page }) => {
   await page.goto('/films/pro-series-200')
   await page.getByRole('link', { name: /Get a Quote for Pro Series 200/ }).click()
-  await expect(page).toHaveURL(/\/contact\?type=installation&film=pro-series-200#quote/)
+  await expect(page).toHaveURL(/\/contact\?type=vehicle&film=pro-series-200#quote/)
   await expect(page.getByRole('combobox', { name: /^Product/ })).toHaveValue('pro-series-200')
 })
 
@@ -125,7 +125,7 @@ test('no prices are shown anywhere', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'content check once')
   for (const route of routes) {
     await page.goto(route)
-    await expect(page.locator('body')).not.toContainText(/PKR|per roll|Series 150/)
+    await expect(page.locator('body')).not.toContainText(/PKR|per roll|Series 150|TODO|185 micron/)
   }
 })
 

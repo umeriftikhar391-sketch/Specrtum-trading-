@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { pageMeta } from '@/lib/meta'
 import s from '@/components/sections/Sections.module.css'
 import { CtaBanner } from '@/components/ui/CtaBanner'
@@ -7,21 +8,27 @@ import { Pic } from '@/components/ui/Pic'
 import { ProcessSection } from '@/components/sections/Explainers'
 import { StatBand } from '@/components/ui/StatBand'
 import { dealerLine } from '@/config/business'
-import { dealerScope } from '@/data/products'
 
 export const metadata: Metadata = pageMeta({
   title: 'About Us',
   description:
-    'Spectrum Trading is a 3M™ Authorized Dealer supplying and installing 3M™ and Scotchgard™ paint protection film and film rolls.',
+    'Spectrum Trading is an authorized 3M™ dealer supplying Personal Auto films across Sindh and Balochistan through a network of installation partners.',
   path: '/about',
 })
+
+const portfolio = [
+  '3M™ Paint Protection Films (PPF)',
+  '3M™ Wrap Film Series 2080',
+  '3M™ Automotive Window Films (Tints)',
+  '3M™ Protection Wrap Films (Coloured PPF)',
+] as const
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="About"
-        title={['Film you can trust,', 'fitted with care.']}
+        title={['Film you can trust,', 'from an authorized dealer.']}
         lede={dealerLine}
         image="paintPrep"
         crumbs={[
@@ -34,13 +41,23 @@ export default function AboutPage() {
           <div className={s.prose} data-reveal>
             <p className="eyebrow">Who we are</p>
             <h2 id="story-title">Spectrum Trading</h2>
+            <p>Spectrum Trading is an authorized 3M™ dealer for the Personal Auto portfolio across South Pakistan.</p>
+            <p>Our product portfolio includes:</p>
+            <ul className={s.ticks}>
+              {portfolio.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>We are an authorized supply partner for 3M™ Personal Auto products across Sindh and Balochistan.</p>
             <p>
-              {dealerScope} We supply and install them on cars, from window tint and a few high-impact panels of
-              paint protection film to a full-body wrap.
+              We work with a select network of premium automotive detailing and installation partners, including 3M
+              Approved Autocare Centers, providing access to genuine 3M™ products and premium automotive protection
+              solutions throughout our territory.
             </p>
-            <p className={s.todo}>
-              TODO: company story, year founded, city, team and installer experience. Spectrum Trading to supply; no
-              details have been invented.
+            <p>
+              <Link href="/installer-network" className="link">
+                About our installer network
+              </Link>
             </p>
             <h3>Why we choose 3M™ film</h3>
             <p>
@@ -53,7 +70,7 @@ export default function AboutPage() {
             <div className={`zoom ${s.figure}`}>
               <Pic name="filmFitting" sizes="(min-width: 64rem) 40vw, 100vw" />
             </div>
-            <figcaption className={s.caption}>Illustrative photo, not our studio.</figcaption>
+            <figcaption className={s.caption}>Illustrative photo.</figcaption>
           </figure>
         </div>
       </section>
