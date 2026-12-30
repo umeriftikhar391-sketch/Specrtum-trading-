@@ -82,10 +82,10 @@ describe('EnquiryComposer', () => {
     const user = userEvent.setup()
     renderForm()
     await user.type(screen.getByLabelText(/Email/), 'not-an-email')
-    fireEvent.change(screen.getByLabelText(/Preferred date/), { target: { value: '2000-01-01' } })
+    fireEvent.change(screen.getByLabelText(/Needed by/), { target: { value: '2000-01-01' } })
     await user.click(screen.getByRole('button', { name: /Copy Enquiry/ }))
     expect(screen.getByLabelText(/Email/)).toHaveAttribute('aria-invalid', 'true')
-    expect(screen.getByLabelText(/Preferred date/)).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText(/Needed by/)).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('copies a complete enquiry and confirms success', async () => {
@@ -133,7 +133,7 @@ describe('ComparisonTable', () => {
       expect(within(table).getByText(getProduct(slug)!.shortName)).toBeInTheDocument()
     }
     expect(within(table).getAllByRole('rowheader')).toHaveLength(comparison.rows.length)
-    expect(within(table).getByText('Recommended')).toBeInTheDocument()
+    expect(within(table).queryByText('Recommended')).not.toBeInTheDocument()
   })
 })
 

@@ -13,11 +13,11 @@ const install = (over: Partial<EnquiryFields> = {}): EnquiryFields => ({
 })
 
 describe('validateEnquiry', () => {
-  it('accepts a complete installation enquiry', () => {
+  it('accepts a complete vehicle enquiry', () => {
     expect(validateEnquiry(install(), now)).toEqual({})
   })
 
-  it('requires name, vehicle and coverage for installation', () => {
+  it('requires name, vehicle and coverage for a vehicle enquiry', () => {
     const errors = validateEnquiry({ ...emptyEnquiry }, now)
     expect(Object.keys(errors).sort()).toEqual(['coverage', 'make', 'model', 'name', 'year'])
   })
@@ -55,11 +55,11 @@ describe('isSpam', () => {
 })
 
 describe('composeMessage', () => {
-  it('builds an installation message without blank lines for skipped fields', () => {
+  it('builds a vehicle message without blank lines for skipped fields', () => {
     const msg = composeMessage(install({ filmPreference: 'pro-series-200' }))
     expect(msg).toBe(
       [
-        'Hello Spectrum Trading, I would like a quote for paint protection film installation.',
+        'Hello Spectrum Trading, I would like a quote for paint protection film for my car.',
         '',
         'Name: Ali Raza',
         'Vehicle: 2023 Toyota Corolla',
@@ -74,7 +74,7 @@ describe('composeMessage', () => {
     expect(validateEnquiry(wf, now).coverage).toBeUndefined()
     expect(validateEnquiry(install({ coverage: '' }), now).coverage).toBeDefined()
     const msg = composeMessage({ ...wf, coverage: 'full-front' })
-    expect(msg).toContain('quote for automotive window film installation')
+    expect(msg).toContain('quote for automotive window film for my car')
     expect(msg).not.toContain('Coverage')
   })
 
@@ -88,8 +88,8 @@ describe('composeMessage', () => {
 
 describe('quoteHref', () => {
   it('carries the intent to the contact page', () => {
-    expect(quoteHref({ type: 'installation', coverage: 'full-body', filmPreference: 'crystalline' })).toBe(
-      '/contact?type=installation&coverage=full-body&film=crystalline#quote',
+    expect(quoteHref({ type: 'vehicle', coverage: 'full-body', filmPreference: 'crystalline' })).toBe(
+      '/contact?type=vehicle&coverage=full-body&film=crystalline#quote',
     )
     expect(quoteHref({ type: 'roll', film: 'pro-series-200' })).toBe('/contact?type=roll&roll=pro-series-200#quote')
   })
