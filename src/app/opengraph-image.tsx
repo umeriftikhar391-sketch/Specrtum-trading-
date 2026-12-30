@@ -34,7 +34,7 @@ export default function OpengraphImage() {
             Keep the gloss.
           </span>
           <span style={{ marginTop: 32, fontSize: 30, color: '#a3acb8' }}>
-            3M™ Gloss Collection paint protection film and installation quotes
+            3M™ Gloss Collection paint protection film, supplied by an authorized dealer
           </span>
         </div>
         <div style={{ display: 'flex', height: 8, width: 160, background: '#0065d6' }} />

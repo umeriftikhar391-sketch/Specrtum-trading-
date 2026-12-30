@@ -26,7 +26,7 @@ const inter = Inter({
 
 const title = '3M™ Window Film, PPF & Wrap Film | Spectrum Trading'
 const description =
-  '3M™ Authorized Dealer for automotive window film, paint protection film, car wrap film and colored PPF, installed on your vehicle. Get a quote.'
+  '3M™ Authorized Dealer for automotive window film, paint protection film, car wrap film and colored PPF across Sindh and Balochistan. Get a quote.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
