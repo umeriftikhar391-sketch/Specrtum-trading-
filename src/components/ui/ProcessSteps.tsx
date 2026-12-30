@@ -2,28 +2,28 @@ import styles from './ProcessSteps.module.css'
 
 const steps = [
   {
-    title: 'Consultation',
-    body: 'We look at your car, how you drive it and what you want protected, then recommend a film and coverage.',
+    title: 'Tell us your car',
+    body: 'Send the make, model and year, and the film or look you have in mind.',
   },
   {
-    title: 'Paint prep and decontamination',
-    body: 'The paint is washed and decontaminated so nothing is trapped under the film.',
+    title: 'Choose the film',
+    body: 'We help you compare the 3M™ films and decide how much of the car to cover.',
   },
   {
-    title: 'Precision-cut install',
-    body: 'Film is cut to your panels, using 3M™ Pattern and Solutions Center patterns where available, and applied wet.',
+    title: 'Get your quote',
+    body: 'We reply with a price for the film you chose.',
   },
   {
-    title: 'Cure and inspection',
-    body: 'The film settles, then every edge and panel is inspected before handover.',
+    title: 'Fitted by a partner',
+    body: 'We supply the film. An installation partner prepares the car and fits it.',
   },
   {
-    title: 'Warranty registration',
-    body: 'We complete and sign your Record of Installation: you will need it for any warranty claim.',
+    title: 'Keep your warranty record',
+    body: 'Ask your installer for the signed Record of Installation: you need it for any warranty claim.',
   },
 ] as const
 
-/** Numbered installation process. Steps describe the service; timings are quoted per vehicle. */
+/** Numbered steps from enquiry to fitted film. Spectrum Trading supplies; partners install. */
 export function ProcessSteps() {
   return (
     <ol className={styles.list}>

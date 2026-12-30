@@ -5,7 +5,7 @@ import styles from './CtaBanner.module.css'
 
 export function CtaBanner({
   title = 'Ready to protect your paint?',
-  body = 'Tell us your car and what you want fitted. We reply with a quote and a recommended film.',
+  body = 'Tell us your car and the film you want. We reply with a quote and help you choose.',
 }: {
   title?: string
   body?: string

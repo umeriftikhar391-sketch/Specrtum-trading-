@@ -23,10 +23,6 @@
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
 }
 
-.card[data-recommended='true'] .link {
-  border-color: rgba(94, 168, 255, 0.45);
-}
-
 .media {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -76,14 +72,6 @@
 
 .num {
   color: var(--blue-text);
-}
-
-.rec {
-  padding: 0.125rem 0.5rem;
-  color: var(--base);
-  background: var(--blue-text);
-  border-radius: 999px;
-  letter-spacing: 0.08em;
 }
 
 .name {
