@@ -11,7 +11,7 @@ export function Coverage() {
           <h2 id="coverage-title">Coverage for your vehicle</h2>
           <p className={`lede ${styles.lede}`}>
             Paint protection film is a clear layer fitted over your car’s painted panels. Choose how much of the car
-            you want covered and we’ll quote the installation.
+            you want covered and we’ll quote the film.
           </p>
         </div>
         <CoverageExplorer />
