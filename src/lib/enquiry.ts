@@ -2,7 +2,7 @@ import { packages, type PackageId } from '@/data/coverage'
 import { type FilmId, filmFullName, getFilm } from '@/data/films'
 import { categories, getCategory, getProduct, type ProductSlug, products } from '@/data/products'
 
-export type EnquiryType = 'installation' | 'roll'
+export type EnquiryType = 'vehicle' | 'roll'
 export type Coverage = PackageId
 
 export const coverageOptions: ReadonlyArray<{ id: Coverage; label: string; hint: string }> = packages.map((p) => ({
@@ -33,7 +33,7 @@ export function needsCoverage(filmPreference: EnquiryFields['filmPreference']): 
 }
 
 export type QuoteIntent =
-  | { type: 'installation'; coverage?: Coverage; filmPreference?: ProductSlug }
+  | { type: 'vehicle'; coverage?: Coverage; filmPreference?: ProductSlug }
   | { type: 'roll'; film?: FilmId }
 
 export const QUOTE_INTENT_EVENT = 'spectrum:quote-intent'
@@ -46,7 +46,7 @@ export function requestQuote(intent: QuoteIntent) {
 /** Query string a quote link carries when it leads to /contact from another page. */
 export function quoteHref(intent: QuoteIntent): string {
   const params = new URLSearchParams({ type: intent.type })
-  if (intent.type === 'installation') {
+  if (intent.type === 'vehicle') {
     if (intent.coverage) params.set('coverage', intent.coverage)
     if (intent.filmPreference) params.set('film', intent.filmPreference)
   } else if (intent.film) params.set('roll', intent.film)
@@ -76,7 +76,7 @@ export type FieldName = Exclude<keyof EnquiryFields, 'type' | 'company'>
 export type FieldErrors = Partial<Record<FieldName, string>>
 
 export const emptyEnquiry: EnquiryFields = {
-  type: 'installation',
+  type: 'vehicle',
   name: '',
   phone: '',
   email: '',
@@ -113,7 +113,7 @@ export function validateEnquiry(f: EnquiryFields, now: Date = new Date()): Field
   const email = f.email.trim()
   if (email && !EMAIL.test(email)) errors.email = 'Enter an email address like name@example.com, or leave it empty.'
 
-  if (f.type === 'installation') {
+  if (f.type === 'vehicle') {
     if (!f.make.trim()) errors.make = 'Enter the vehicle make, for example Toyota.'
     if (!f.model.trim()) errors.model = 'Enter the vehicle model, for example Corolla.'
     const year = f.year.trim()
@@ -144,18 +144,18 @@ function line(label: string, value: string) {
 
 export function composeMessage(f: EnquiryFields): string {
   const lines: string[] = []
-  if (f.type === 'installation') {
+  if (f.type === 'vehicle') {
     const coverage = coverageOptions.find((c) => c.id === f.coverage)
     const product = f.filmPreference && f.filmPreference !== 'unsure' ? getProduct(f.filmPreference) : undefined
     const preference =
       f.filmPreference === 'unsure' ? 'Not sure yet, please advise' : product ? `${product.family} ${product.name}` : ''
     const vehicle = [f.year, f.make, f.model].map((v) => v.trim()).filter(Boolean).join(' ')
     const what = product ? (getCategory(product.category)?.name.toLowerCase() ?? 'film') : 'film'
-    lines.push(`Hello Spectrum Trading, I would like a quote for ${what} installation.`, '')
+    lines.push(`Hello Spectrum Trading, I would like a quote for ${what} for my car.`, '')
     lines.push(line('Name', f.name), line('Phone', f.phone), line('Email', f.email), line('City', f.city))
     const coverageText = coverage && needsCoverage(f.filmPreference) ? coverage.label : ''
     lines.push(line('Vehicle', vehicle), line('Film', preference), line('Coverage', coverageText))
-    lines.push(line('Preferred date', f.preferredDate))
+    lines.push(line('Needed by', f.preferredDate))
   } else {
     const film = getFilm(f.film)
     const qty = Number.parseInt(f.quantity, 10)
