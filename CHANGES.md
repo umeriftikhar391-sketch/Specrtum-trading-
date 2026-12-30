@@ -1,5 +1,14 @@
 # Catalogue restructure (branch `revamp/premium-ui`)
 
+## 2026-12-30: client feedback
+
+- Supply only: installation wording removed; partners install the film.
+- About: client's own company text replaces the TODO box.
+- Series 50 thickness shown as 7.5 mil at the client's request (the 3M brochure states 185 micron).
+- "Recommended" badge and highlight removed from tables and cards.
+- Contact: quote, call and WhatsApp buttons. Number and email still to be supplied.
+- New Installer Network page.
+
 Built from the owner's notes and the 3M window film data sheets.
 
 ## What changed
