@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of Use" path="/terms">
       <h2>Quotes</h2>
       <p>
-        This website does not publish prices. Every installation and film roll is quoted individually, and your quote
+        This website does not publish prices. Every order is quoted individually, and your quote
         confirms the price, any taxes and delivery charges.
       </p>
       <h2>Warranty</h2>
@@ -26,7 +26,7 @@ export default function TermsPage() {
       <h2>Specifications</h2>
       <p>Specifications shown are typical values from 3M product bulletins, not for specification purposes.</p>
       <h2>Photography</h2>
-      <p>Photos marked illustrative are stock images and do not show our own installations.</p>
+      <p>Photos marked illustrative are stock images and do not show our own work or our partners’ work.</p>
       <h2>Trademarks</h2>
       <p>{trademarkLine} Spectrum Trading is an independent business and a 3M™ Authorized Dealer; it is not 3M.</p>
     </LegalPage>
