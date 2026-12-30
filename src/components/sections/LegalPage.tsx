@@ -15,7 +15,7 @@ export function LegalPage({ title, path, children }: { title: string; path: stri
       />
       <section className="section" aria-label={title}>
         <div className={`container ${s.prose}`} style={{ maxWidth: '46rem' }}>
-          <p className={s.todo}>TODO: legal review. This is a plain-language draft describing how the site works today.</p>
+          {/* TODO: legal review. This is a plain-language draft describing how the site works today. */}
           {children}
         </div>
       </section>
